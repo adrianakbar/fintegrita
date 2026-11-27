@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 285 45% 98.8%;
+    --foreground: 271 86% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 271 86% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 271 86% 14%;
+    --primary: 327 77% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 284 44% 94%;
+    --secondary-foreground: 298 79% 22%;
+    --muted: 282 32% 94%;
+    --muted-foreground: 274 20% 41%;
+    --accent: 327 77% 95%;
+    --accent-foreground: 327 77% 36%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 281 36% 89%;
+    --input: 281 36% 85%;
+    --ring: 327 77% 42%;
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    --background: 272 64% 7%;
+    --foreground: 285 60% 97%;
+    --card: 272 56% 11%;
+    --card-foreground: 285 60% 97%;
+    --popover: 272 56% 11%;
+    --popover-foreground: 285 60% 97%;
+    --primary: 328 73% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 275 45% 18%;
+    --secondary-foreground: 285 60% 95%;
+    --muted: 275 40% 16%;
+    --muted-foreground: 280 24% 72%;
+    --accent: 328 50% 20%;
+    --accent-foreground: 328 85% 78%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 274 42% 21%;
+    --input: 274 42% 24%;
+    --ring: 328 73% 52%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-[#BD1874] selection:text-white;
+    overflow-x: clip;
+  }
+}
+
+.fintegrita-hero-mesh {
+  background-image:
+    radial-gradient(60% 70% at 8% 10%, rgba(189, 24, 116, 0.09) 0%, transparent 70%),
+    radial-gradient(50% 60% at 92% 15%, rgba(99, 12, 102, 0.1) 0%, transparent 70%);
+}
+
+.dark .fintegrita-hero-mesh {
+  background-image:
+    radial-gradient(60% 70% at 8% 10%, rgba(223, 44, 139, 0.16) 0%, transparent 70%),
+    radial-gradient(50% 60% at 92% 15%, rgba(99, 12, 102, 0.28) 0%, transparent 70%);
+}
+
+.fintegrita-cta-shimmer {
+  background-image: linear-gradient(110deg, #630C66 0%, #BD1874 35%, #DF2C8B 50%, #BD1874 65%, #630C66 100%);
+  background-size: 200% 100%;
+}
+
+.fintegrita-shadow {
+  box-shadow: 0 18px 42px -12px rgba(37, 5, 67, 0.14), 0 4px 12px -4px rgba(99, 12, 102, 0.08);
+}
+
+.dark .fintegrita-shadow {
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.45), 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

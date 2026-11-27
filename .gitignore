@@ -2,3 +2,6 @@
 .DS_Store
 *.tmp
 .wrangler/
+.hallmark/
+node_modules/
+dist/
