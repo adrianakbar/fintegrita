@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-30T07:30:31.657Z",
+        "reason": "existing site brand font: matches index.html Google Fonts (Plus Jakarta Sans)"
+      }
+    ]
+  }
+}

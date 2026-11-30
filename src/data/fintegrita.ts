@@ -48,7 +48,66 @@ export interface FaqItem {
 export const WHATSAPP_NUMBER = '6282372087771'
 export const WHATSAPP_DISPLAY = '+62 823-7208-7771'
 export const CONTACT_EMAIL = 'fintegrita@gmail.com'
+export const ACADEMY_URL = 'https://academy.fintegrita.com'
 export const FINCODE_URL = 'https://coder.fintegrita.com'
+
+export interface FincodeHighlightItem {
+  id: string
+  badge: string
+  title: string
+  description: string
+  image: string
+}
+
+export const FINCODE_HIGHLIGHTS: FincodeHighlightItem[] = [
+  {
+    id: 'fincode-kid-3d',
+    badge: 'Mode Anak · 3D Interaktif',
+    title: 'Petualangan Coding 3D & Rintangan',
+    description:
+      'Anak memilih karakter Hewan atau Orang, menyusun instruksi visual, dan mengarahkan karakter melewati rintangan di peta 3D.',
+    image: '/images/fincode/fincode-kid-3d.png',
+  },
+  {
+    id: 'fincode-login',
+    badge: 'Akses 3 Peran · D1 Cloud',
+    title: 'Portal Masuk & Daftar FINCODE LMS',
+    description:
+      'Gerbang login dan pendaftaran untuk Anak, Orang Tua, dan Guru dengan pemantauan progres serta rapor belajar real-time.',
+    image: '/images/fincode/fincode-login.png',
+  },
+]
+
+export interface AcademyTrackItem {
+  badge: string
+  title: string
+  description: string
+  iconName: 'code-2' | 'laptop' | 'graduation-cap'
+}
+
+export const ACADEMY_TRACKS: AcademyTrackItem[] = [
+  {
+    badge: 'Usia 7–17 Tahun',
+    title: 'Kids & Teens Coding',
+    description:
+      'Logika pemrograman, pembuatan game interaktif, dan pengenalan web dasar dengan pendampingan terarah.',
+    iconName: 'code-2',
+  },
+  {
+    badge: 'Mahasiswa & Umum',
+    title: 'Web & App Bootcamp',
+    description:
+      'Belajar membangun website dan aplikasi modern berbasis studi kasus nyata bersama tim praktisi IT FINTEGRITA.',
+    iconName: 'laptop',
+  },
+  {
+    badge: 'Kemitraan Sekolah',
+    title: 'Program Ekstrakurikuler',
+    description:
+      'Kelas koding dan literasi digital terstruktur untuk sekolah mitra maupun program liburan sekolah.',
+    iconName: 'graduation-cap',
+  },
+]
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
@@ -367,5 +426,6 @@ export const SERVICE_OPTIONS: string[] = [
   'Software Kasir POS & QRIS Dinamis',
   'Pelatihan & Bimtek Akuntansi (SAK ETAP / SAK EMKM)',
   'Pendampingan Tutup Buku & Laporan RAT',
+  'Program Kemitraan Sekolah & Kelas Koding (Fintegrita Academy)',
   'Custom Software Development & Integrasi Sistem',
 ]

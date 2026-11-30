@@ -33,9 +33,9 @@ import {
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import {
+  ACADEMY_URL,
   CONTACT_EMAIL,
   FAQ_ITEMS,
-  FINCODE_URL,
   SERVICE_OPTIONS,
   TEAM_MEMBERS,
   WHATSAPP_DISPLAY,
@@ -506,12 +506,15 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={FINCODE_URL}
+                  href={ACADEMY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[#DF2C8B]"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#DF2C8B]"
                 >
-                  <span>FINCODE (Little Coder)</span>
+                  <span>Fintegrita Academy</span>
+                  <span className="rounded-full bg-[#DF2C8B]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#F9A8D4]">
+                    Baru
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>

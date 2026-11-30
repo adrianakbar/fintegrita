@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/HeroSection'
 import { ClientDemoShowcase } from '@/components/ClientDemoShowcase'
 import { SakEtapSection } from '@/components/SakEtapSection'
 import { FeaturesAndModules } from '@/components/FeaturesAndModules'
+import { AcademySpotlight } from '@/components/AcademySpotlight'
 import {
   ContactAndBannerSection,
   FaqSection,
@@ -41,6 +42,7 @@ export default function App() {
         />
         <SakEtapSection />
         <FeaturesAndModules />
+        <AcademySpotlight />
         <TeamSection />
         <FaqSection />
         <ContactAndBannerSection />

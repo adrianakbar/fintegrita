@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Menu, MessageCircle } from 'lucide-react'
+import { ArrowRight, Menu, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -8,12 +8,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { FINCODE_URL, buildWhatsAppUrl } from '@/data/fintegrita'
+import { buildWhatsAppUrl } from '@/data/fintegrita'
 
 interface NavLinkItem {
   label: string
   href: string
-  external?: boolean
 }
 
 const NAV_LINKS: NavLinkItem[] = [
@@ -24,7 +23,6 @@ const NAV_LINKS: NavLinkItem[] = [
   { label: 'Lisensi', href: '#lisensi' },
   { label: 'Tim', href: '#tim' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'FINCODE', href: FINCODE_URL, external: true },
 ]
 
 export function Navbar() {
@@ -60,15 +58,9 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              {...(link.external
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-3.5"
             >
               <span>{link.label}</span>
-              {link.external && (
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#BD1874] dark:text-[#DF2C8B]" aria-hidden="true" />
-              )}
             </a>
           ))}
         </nav>
@@ -119,18 +111,11 @@ export function Navbar() {
                   <a
                     key={link.href}
                     href={link.href}
-                    {...(link.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                   >
                     {link.label}
-                    {link.external ? (
-                      <ArrowUpRight className="h-4 w-4 text-[#BD1874] dark:text-[#DF2C8B]" aria-hidden="true" />
-                    ) : (
-                      <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                    )}
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                   </a>
                 ))}
               </nav>
