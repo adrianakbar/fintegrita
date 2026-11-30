@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import {
   ArrowUp,
+  ArrowUpRight,
   Eye,
   Mail,
   MapPin,
@@ -34,6 +35,7 @@ import { Textarea } from '@/components/ui/textarea'
 import {
   CONTACT_EMAIL,
   FAQ_ITEMS,
+  FINCODE_URL,
   SERVICE_OPTIONS,
   TEAM_MEMBERS,
   WHATSAPP_DISPLAY,
@@ -500,6 +502,17 @@ export function Footer() {
               <li>
                 <a href="#lisensi" className="transition-colors hover:text-[#DF2C8B]">
                   Model Lisensi
+                </a>
+              </li>
+              <li>
+                <a
+                  href={FINCODE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-[#DF2C8B]"
+                >
+                  <span>FINCODE (Little Coder)</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>
             </ul>

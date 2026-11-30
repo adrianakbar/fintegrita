@@ -48,6 +48,7 @@ export interface FaqItem {
 export const WHATSAPP_NUMBER = '6282372087771'
 export const WHATSAPP_DISPLAY = '+62 823-7208-7771'
 export const CONTACT_EMAIL = 'fintegrita@gmail.com'
+export const FINCODE_URL = 'https://coder.fintegrita.com'
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
