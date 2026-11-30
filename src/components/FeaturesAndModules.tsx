@@ -45,7 +45,7 @@ function FeatureIcon({
 
   return (
     <div
-      className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${accentClasses[accent]} text-white shadow-md`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accentClasses[accent]} text-white shadow-sm`}
     >
       <Icon className="h-5 w-5" aria-hidden="true" />
     </div>
@@ -55,14 +55,14 @@ function FeatureIcon({
 export function FeaturesAndModules() {
   return (
     <>
-      {/* 6 Core Features (edusaka.id #fitur 3x2 grid) */}
+      {/* 6 Core Features */}
       <section id="fitur" className="border-t border-border/60 bg-card py-16 sm:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Semua yang dibutuhkan koperasi dan lembaga dalam satu ekosistem
             </h2>
-            <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            <p className="text-pretty mt-3 text-base text-muted-foreground sm:text-lg">
               Mulai dari core transaksi simpan pinjam, portal informasi
               lembaga, hingga bimbingan teknis pembukuan.
             </p>
@@ -72,14 +72,18 @@ export function FeaturesAndModules() {
             {CORE_FEATURES.map((feature) => (
               <Card
                 key={feature.title}
-                className="transition-colors hover:border-[#BD1874]/40"
+                className="transition-colors hover:border-fintegrita-bright/40"
               >
                 <CardHeader className="pb-3">
-                  <FeatureIcon name={feature.iconName} accent={feature.accent} />
-                  <CardTitle className="pt-3 text-lg">{feature.title}</CardTitle>
+                  <div className="flex items-center gap-3">
+                    <FeatureIcon name={feature.iconName} accent={feature.accent} />
+                    <CardTitle className="text-balance text-lg leading-snug">
+                      {feature.title}
+                    </CardTitle>
+                  </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
                     {feature.description}
                   </p>
                 </CardContent>
@@ -89,14 +93,14 @@ export function FeaturesAndModules() {
         </div>
       </section>
 
-      {/* Modules Directory (edusaka.id #modul 4-column chip grid) */}
+      {/* Modules Directory */}
       <section id="modul" className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Satu arsitektur, dua puluh modul siap pakai
             </h2>
-            <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            <p className="text-pretty mt-3 text-base text-muted-foreground sm:text-lg">
               Pilih modul sesuai kebutuhan awal lembaga, lalu kembangkan
               bertahap seiring pertumbuhan unit usaha.
             </p>
@@ -122,10 +126,10 @@ export function FeaturesAndModules() {
       <section id="bergabung" className="border-y border-border/60 bg-card py-16 sm:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Mulai implementasi dalam 4 langkah terukur
             </h2>
-            <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            <p className="text-pretty mt-3 text-base text-muted-foreground sm:text-lg">
               Dari pemetaan SOP pembukuan hingga seluruh pengurus dan operator
               siap mengoperasikan sistem bersama konsultan pendamping.
             </p>
@@ -134,16 +138,13 @@ export function FeaturesAndModules() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {IMPLEMENTATION_STEPS.map((item) => (
               <Card key={item.step} className="relative overflow-hidden p-6">
-                <span
-                  aria-hidden="true"
-                  className="font-display text-5xl font-bold leading-none text-[#BD1874]/18 dark:text-[#DF2C8B]/25"
-                >
-                  {item.step}
+                <span className="inline-flex items-center rounded-full bg-fintegrita-bright/10 px-2.5 py-1 font-display text-sm font-bold tracking-wider text-fintegrita-bright dark:bg-fintegrita-light/15 dark:text-fintegrita-light">
+                  Langkah {item.step}
                 </span>
-                <h3 className="mt-3 text-lg font-bold text-foreground">
+                <h3 className="text-balance mt-3 text-lg font-bold text-foreground">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="text-pretty mt-2 text-sm leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
               </Card>
@@ -152,14 +153,14 @@ export function FeaturesAndModules() {
         </div>
       </section>
 
-      {/* Licensing Models (edusaka.id #lisensi 2-column comparison) */}
+      {/* Licensing Models */}
       <section id="lisensi" className="py-16 sm:py-24">
         <div className="mx-auto max-w-[980px] px-4 sm:px-6">
           <div className="text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Pilih model implementasi yang sesuai untuk lembaga Anda
             </h2>
-            <p className="mt-3 text-base text-muted-foreground">
+            <p className="text-pretty mt-3 text-base text-muted-foreground">
               Penyesuaian ruang lingkup mengikuti jumlah unit usaha, modul yang
               diaktifkan, dan kebutuhan kustomisasi SOP.
             </p>

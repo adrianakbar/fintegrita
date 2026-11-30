@@ -2,17 +2,15 @@ import { useEffect, useState, type FormEvent } from 'react'
 import {
   ArrowUp,
   ArrowUpRight,
-  Eye,
+  Check,
+  Copy,
   Mail,
   MapPin,
   MessageCircle,
-  Monitor,
   Moon,
   Phone,
   Send,
-  Smartphone,
   Sun,
-  Users,
 } from 'lucide-react'
 import {
   Accordion,
@@ -42,71 +40,6 @@ import {
   buildWhatsAppUrl,
 } from '@/data/fintegrita'
 
-interface VisitorStats {
-  todayViews: number
-  totalViews: number
-  uniqueSessions: number
-  deviceType: string
-  todayLabel: string
-}
-
-function useVisitorStats(): VisitorStats {
-  const [stats, setStats] = useState<VisitorStats>({
-    todayViews: 1,
-    totalViews: 1,
-    uniqueSessions: 1,
-    deviceType: 'Desktop',
-    todayLabel: 'Hari ini',
-  })
-
-  useEffect(() => {
-    try {
-      const now = new Date()
-      const dateKey = now.toISOString().slice(0, 10)
-      const todayLabel = new Intl.DateTimeFormat('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      }).format(now)
-
-      const storedTotal = Number(window.localStorage.getItem('fintegrita_total_views') || '0')
-      const storedDate = window.localStorage.getItem('fintegrita_views_date')
-      const storedToday =
-        storedDate === dateKey
-          ? Number(window.localStorage.getItem('fintegrita_today_views') || '0')
-          : 0
-      const storedSessions = Number(
-        window.localStorage.getItem('fintegrita_unique_sessions') || '0'
-      )
-
-      const alreadyCountedThisTab = window.sessionStorage.getItem('fintegrita_session_counted')
-      const nextTotal = storedTotal + 1
-      const nextToday = storedToday + 1
-      const nextSessions = alreadyCountedThisTab ? Math.max(1, storedSessions) : storedSessions + 1
-
-      window.localStorage.setItem('fintegrita_total_views', String(nextTotal))
-      window.localStorage.setItem('fintegrita_views_date', dateKey)
-      window.localStorage.setItem('fintegrita_today_views', String(nextToday))
-      window.localStorage.setItem('fintegrita_unique_sessions', String(nextSessions))
-      window.sessionStorage.setItem('fintegrita_session_counted', '1')
-
-      const deviceType = window.innerWidth < 768 ? 'Smartphone' : 'Desktop'
-
-      setStats({
-        todayViews: nextToday,
-        totalViews: nextTotal,
-        uniqueSessions: nextSessions,
-        deviceType,
-        todayLabel,
-      })
-    } catch {
-      // Keep safe defaults when storage is restricted
-    }
-  }, [])
-
-  return stats
-}
-
 export function TeamSection() {
   return (
     <section
@@ -115,10 +48,10 @@ export function TeamSection() {
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Dewan direksi dan tim inti FINTEGRITA
           </h2>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+          <p className="text-pretty mt-3 text-base text-muted-foreground sm:text-lg">
             Enam spesialis keuangan, tata kelola IT, rekayasa sistem, dan bisnis
             syariah yang mendampingi implementasi lembaga Anda.
           </p>
@@ -128,7 +61,7 @@ export function TeamSection() {
           {TEAM_MEMBERS.map((member) => (
             <Card
               key={member.name}
-              className="overflow-hidden transition-colors hover:border-[#BD1874]/40"
+              className="overflow-hidden transition-colors hover:border-fintegrita-bright/40"
             >
               <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#F5ECF9] to-[#EADAF2] dark:from-[#250543] dark:to-[#18052A]">
                 <img
@@ -141,10 +74,10 @@ export function TeamSection() {
                 />
               </div>
               <div className="p-5">
-                <h3 className="text-base font-bold leading-snug text-foreground">
+                <h3 className="text-balance text-base font-bold leading-snug text-foreground">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-xs font-semibold text-[#BD1874] dark:text-[#DF2C8B]">
+                <p className="mt-1 text-xs font-semibold text-fintegrita-bright dark:text-fintegrita-light">
                   {member.role}
                 </p>
               </div>
@@ -161,10 +94,10 @@ export function FaqSection() {
     <section id="faq" className="py-16 sm:py-24">
       <div className="mx-auto max-w-[860px] px-4 sm:px-6">
         <div className="text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Pertanyaan yang sering diajukan
           </h2>
-          <p className="mt-3 text-base text-muted-foreground">
+          <p className="text-pretty mt-3 text-base text-muted-foreground">
             Seputar kustomisasi SOP, keamanan data lembaga, migrasi Excel, dan
             waktu go-live.
           </p>
@@ -189,11 +122,58 @@ export function ContactAndBannerSection() {
   const [org, setOrg] = useState('')
   const [service, setService] = useState(SERVICE_OPTIONS[0])
   const [notes, setNotes] = useState('')
+  const [errors, setErrors] = useState<{
+    name?: string
+    phone?: string
+    org?: string
+  }>({})
+  const [submittedState, setSubmittedState] = useState<{
+    waUrl: string
+    message: string
+  } | null>(null)
+  const [copied, setCopied] = useState(false)
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const message = `Halo FINTEGRITA, saya ingin mengajukan permintaan demo & proposal:\n\n• Nama: ${name.trim()}\n• WhatsApp: ${phone.trim()}\n• Lembaga/Usaha: ${org.trim()}\n• Layanan: ${service}\n• Kebutuhan: ${notes.trim() || '-'}`
-    window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
+
+    const trimmedName = name.trim()
+    const trimmedPhone = phone.trim()
+    const digitsOnly = trimmedPhone.replace(/\D/g, '')
+    const trimmedOrg = org.trim()
+
+    const nextErrors: { name?: string; phone?: string; org?: string } = {}
+    if (!trimmedName) {
+      nextErrors.name = 'Mohon isi nama lengkap Anda.'
+    }
+    if (!trimmedPhone || digitsOnly.length < 9) {
+      nextErrors.phone = 'Masukkan nomor WhatsApp yang valid (minimal 9 digit).'
+    }
+    if (!trimmedOrg) {
+      nextErrors.org = 'Mohon isi nama usaha atau lembaga Anda.'
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors)
+      return
+    }
+
+    setErrors({})
+    const message = `Halo FINTEGRITA, saya ingin mengajukan permintaan demo & proposal:\n\n• Nama: ${trimmedName}\n• WhatsApp: ${trimmedPhone}\n• Lembaga/Usaha: ${trimmedOrg}\n• Layanan: ${service}\n• Kebutuhan: ${notes.trim() || '-'}`
+    const waUrl = buildWhatsAppUrl(message)
+
+    setSubmittedState({ waUrl, message })
+    setCopied(false)
+    window.open(waUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  const handleCopyMessage = async () => {
+    if (!submittedState) return
+    try {
+      await navigator.clipboard.writeText(submittedState.message)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
   }
 
   return (
@@ -206,10 +186,10 @@ export function ContactAndBannerSection() {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="min-w-0 lg:col-span-5">
-              <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 Jadwalkan demo sistem Anda
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              <p className="text-pretty mt-3 text-base leading-relaxed text-muted-foreground">
                 Tim kami siap mendemonstrasikan implementasi FINTEGRITA seperti
                 pada Web Koperasi Ar-Roudhoh maupun Portal Strawberry untuk
                 lembaga Anda.
@@ -218,9 +198,9 @@ export function ContactAndBannerSection() {
               <div className="mt-8 space-y-4">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-[#BD1874]/40"
+                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-fintegrita-bright/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#BD1874]/10 text-[#BD1874] dark:text-[#DF2C8B]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-bright/10 text-fintegrita-bright dark:text-fintegrita-light">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -239,9 +219,9 @@ export function ContactAndBannerSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-[#16A34A]/50"
+                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-[#15803D]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16A34A]/10 text-[#16A34A]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#15803D]/10 text-[#15803D] dark:text-emerald-400">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -255,15 +235,15 @@ export function ContactAndBannerSection() {
                 </a>
 
                 <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#630C66]/10 text-[#630C66] dark:text-[#F48BC1]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-mid/10 text-fintegrita-mid dark:text-[#F48BC1]">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-xs font-semibold text-muted-foreground">
                       Kantor Operasional
                     </p>
-                    <p className="text-sm font-bold text-foreground">
-                      Perum Green Tegalgede Residence Blok G11, Jember, Jawa Timur
+                    <p className="text-pretty text-sm font-bold text-foreground">
+                      Perum Green Tegalgede Residence Blok G11, Jember, Jawa&nbsp;Timur
                     </p>
                   </div>
                 </div>
@@ -271,40 +251,81 @@ export function ContactAndBannerSection() {
             </div>
 
             <Card className="fintegrita-shadow min-w-0 p-6 sm:p-8 lg:col-span-7">
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <p className="text-xs text-muted-foreground">
+                  Kolom bertanda <span className="font-bold text-destructive">*</span> wajib diisi.
+                </p>
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="demoName">Nama Lengkap</Label>
+                    <Label htmlFor="demoName">
+                      Nama Lengkap <span className="text-destructive" aria-hidden="true">*</span>
+                    </Label>
                     <Input
                       id="demoName"
                       required
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'demoName-error' : undefined}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => {
+                        setName(e.target.value)
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }))
+                      }}
                       placeholder="Contoh: Adrian Akbar"
                     />
+                    {errors.name && (
+                      <p id="demoName-error" role="alert" className="text-xs font-medium text-destructive">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="demoPhone">Nomor WhatsApp</Label>
+                    <Label htmlFor="demoPhone">
+                      Nomor WhatsApp <span className="text-destructive" aria-hidden="true">*</span>
+                    </Label>
                     <Input
                       id="demoPhone"
                       type="tel"
+                      inputMode="tel"
                       required
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'demoPhone-error' : undefined}
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value)
+                        if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }))
+                      }}
                       placeholder="0823-xxxx-xxxx"
                     />
+                    {errors.phone && (
+                      <p id="demoPhone-error" role="alert" className="text-xs font-medium text-destructive">
+                        {errors.phone}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="demoOrg">Nama Usaha / Lembaga</Label>
+                    <Label htmlFor="demoOrg">
+                      Nama Usaha / Lembaga <span className="text-destructive" aria-hidden="true">*</span>
+                    </Label>
                     <Input
                       id="demoOrg"
                       required
+                      aria-invalid={Boolean(errors.org)}
+                      aria-describedby={errors.org ? 'demoOrg-error' : undefined}
                       value={org}
-                      onChange={(e) => setOrg(e.target.value)}
+                      onChange={(e) => {
+                        setOrg(e.target.value)
+                        if (errors.org) setErrors((prev) => ({ ...prev, org: undefined }))
+                      }}
                       placeholder="Contoh: Koperasi Sekolah Ar-Roudhoh"
                     />
+                    {errors.org && (
+                      <p id="demoOrg-error" role="alert" className="text-xs font-medium text-destructive">
+                        {errors.org}
+                      </p>
+                    )}
                   </div>
 
                   <div className="min-w-0 space-y-2">
@@ -339,19 +360,63 @@ export function ContactAndBannerSection() {
                   <Send className="h-4 w-4" aria-hidden="true" />
                   Kirim Permintaan Demo via WhatsApp
                 </Button>
+
+                {submittedState && (
+                  <div
+                    role="status"
+                    className="rounded-2xl border border-emerald-600/30 bg-emerald-600/10 p-4 text-sm text-foreground"
+                  >
+                    <p className="font-semibold">
+                      Pesan permintaan demo telah disiapkan untuk WhatsApp.
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Jika tab WhatsApp tidak terbuka otomatis oleh browser, gunakan tombol di bawah ini.
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Button asChild variant="whatsapp" size="sm">
+                        <a
+                          href={submittedState.waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          Buka WhatsApp Sekarang
+                        </a>
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleCopyMessage}
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                            Pesan Tersalin
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            Salin Ringkasan Pesan
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </form>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* Bottom Gradient CTA Banner (edusaka.id .ajakan) */}
+      {/* Bottom Gradient CTA Banner */}
       <section className="bg-gradient-to-br from-[#250543] via-[#630C66] to-[#BD1874] py-16 text-white">
         <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6">
-          <h2 className="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="text-balance mx-auto max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
             Siap merapikan pembukuan dan portal digital lembaga Anda?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-white/85 sm:text-base">
+          <p className="text-pretty mx-auto mt-3 max-w-xl text-sm text-white/90 sm:text-base">
             Mulai dari demo sistem nyata atau konsultasi kebutuhan SOP bersama
             tim FINTEGRITA.
           </p>
@@ -384,92 +449,25 @@ export function ContactAndBannerSection() {
 }
 
 export function Footer() {
-  const visitor = useVisitorStats()
-
   return (
-    <footer className="bg-[#140326] py-14 text-white/80">
+    <footer className="bg-[#140326] py-14 pb-24 text-white/80 sm:pb-14">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        {/* Live Visitor Counter Card in Footer (adapted from edusaka.id .kunjungan) */}
-        <div className="mb-12 rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
-                <h3 className="text-sm font-bold text-white">
-                  Statistik Pengunjung Web
-                </h3>
-              </div>
-              <p className="mt-1 text-xs text-white/65">
-                Rekap tayangan halaman per perangkat · Diperbarui {visitor.todayLabel}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-white/10 bg-[#1F0738] px-4 py-3">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/65">
-                  <Eye className="h-3.5 w-3.5 text-[#DF2C8B]" aria-hidden="true" />
-                  Kunjungan Hari Ini
-                </p>
-                <p className="mt-1 font-display text-2xl font-bold tabular-nums text-white">
-                  {visitor.todayViews}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#1F0738] px-4 py-3">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/65">
-                  <Eye className="h-3.5 w-3.5 text-[#DF2C8B]" aria-hidden="true" />
-                  Total Tayangan
-                </p>
-                <p className="mt-1 font-display text-2xl font-bold tabular-nums text-white">
-                  {visitor.totalViews}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#1F0738] px-4 py-3">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/65">
-                  <Users className="h-3.5 w-3.5 text-[#DF2C8B]" aria-hidden="true" />
-                  Sesi Pengunjung
-                </p>
-                <p className="mt-1 font-display text-2xl font-bold tabular-nums text-white">
-                  {visitor.uniqueSessions}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#1F0738] px-4 py-3">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/65">
-                  {visitor.deviceType === 'Smartphone' ? (
-                    <Smartphone className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  ) : (
-                    <Monitor className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  )}
-                  Sedang Online
-                </p>
-                <p className="mt-1 flex items-center gap-2 font-display text-2xl font-bold tabular-nums text-white">
-                  1
-                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-sans text-[10px] font-semibold text-emerald-300">
-                    {visitor.deviceType}
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
               <img
-                src="/images/logo-mark.png"
+                src="/images/logo-mark.webp"
                 alt=""
                 width={34}
                 height={34}
+                loading="lazy"
                 className="h-8 w-8 object-contain"
               />
               <span className="font-display text-xl font-bold tracking-wide text-white">
                 FINTEGRITA
               </span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">
+            <p className="text-pretty mt-3 text-sm leading-relaxed text-white/75">
               Financial Technology &amp; Institutional Digital Systems. Rekayasa
               software keuangan koperasi, website lembaga, portal wali murid, dan
               bimtek akuntansi SAK ETAP.
@@ -512,7 +510,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-[#DF2C8B]"
                 >
                   <span>Fintegrita Academy</span>
-                  <span className="rounded-full bg-[#DF2C8B]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#F9A8D4]">
+                  <span className="rounded-full bg-[#DF2C8B]/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#F9A8D4]">
                     Baru
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -557,7 +555,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/65 sm:flex-row">
           <span>2026 FINTEGRITA Technologies, Jember</span>
           <span>Know Your Numbers. Grow Your Business.</span>
         </div>
@@ -576,15 +574,25 @@ export function FloatingDock({
   const [scrollPercent, setScrollPercent] = useState(0)
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0
+    const updateScroll = () => {
+      rafId = 0
       const doc = document.documentElement
       const max = doc.scrollHeight - window.innerHeight
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
       setScrollPercent(ratio)
     }
-    onScroll()
+    const onScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateScroll)
+      }
+    }
+    updateScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId !== 0) window.cancelAnimationFrame(rafId)
+    }
   }, [])
 
   const showTop = scrollPercent > 0.08
@@ -592,9 +600,9 @@ export function FloatingDock({
   const dashOffset = circumference * (1 - scrollPercent)
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
-      {/* Glassmorphic Dock (Dark Mode + Scroll-Progress Back-to-Top like edusaka.id) */}
-      <div className="flex flex-col items-center gap-1.5 rounded-full border border-border bg-card/85 p-1.5 shadow-lg backdrop-blur-md">
+    <div className="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2.5 sm:bottom-5 sm:right-5 sm:gap-3">
+      {/* Glassmorphic Dock (Dark Mode + Scroll-Progress Back-to-Top) */}
+      <div className="flex flex-col items-center gap-1 rounded-full border border-border bg-card/90 p-1 shadow-lg backdrop-blur-md sm:gap-1.5 sm:p-1.5">
         <button
           type="button"
           onClick={onToggleTheme}
@@ -605,7 +613,7 @@ export function FloatingDock({
           {isDark ? (
             <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
           ) : (
-            <Moon className="h-4 w-4 text-[#630C66]" aria-hidden="true" />
+            <Moon className="h-4 w-4 text-fintegrita-mid" aria-hidden="true" />
           )}
         </button>
 
@@ -648,7 +656,7 @@ export function FloatingDock({
         )}
       </div>
 
-      {/* Pulsing WhatsApp FAB */}
+      {/* WhatsApp FAB (WCAG AA compliant #15803D) */}
       <a
         href={buildWhatsAppUrl(
           'Halo FINTEGRITA, saya ingin bertanya tentang pembuatan software / website.'
@@ -656,13 +664,13 @@ export function FloatingDock({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat WhatsApp FINTEGRITA"
-        className="group relative flex h-14 items-center gap-2.5 rounded-full bg-[#16A34A] px-4 text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#15803D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
+        className="group relative flex h-12 w-12 items-center justify-center gap-2.5 rounded-full bg-[#15803D] text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2 sm:h-14 sm:w-auto sm:px-4"
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full bg-[#16A34A] motion-safe:animate-wa-pulse"
+          className="pointer-events-none absolute inset-0 rounded-full bg-[#15803D] motion-safe:animate-wa-pulse"
         />
-        <MessageCircle className="relative h-6 w-6 shrink-0" aria-hidden="true" />
+        <MessageCircle className="relative h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true" />
         <span className="relative hidden sm:inline">Chat WhatsApp</span>
       </a>
     </div>

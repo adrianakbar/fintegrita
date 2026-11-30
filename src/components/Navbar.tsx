@@ -37,14 +37,14 @@ export function Navbar() {
           aria-label="Beranda FINTEGRITA"
         >
           <img
-            src="/images/logo-mark.png"
+            src="/images/logo-mark.webp"
             alt=""
             width={40}
             height={40}
             className="h-9 w-9 object-contain sm:h-10 sm:w-10"
           />
           <div className="flex flex-col">
-            <span className="font-display text-xl font-bold tracking-wide text-[#250543] dark:text-white leading-none">
+            <span className="font-display text-xl font-bold tracking-wide text-fintegrita-dark dark:text-white leading-none">
               FINTEGRITA
             </span>
             <span className="hidden text-[11px] font-medium text-muted-foreground sm:block">
@@ -97,7 +97,7 @@ export function Navbar() {
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 font-display text-xl tracking-wide">
                   <img
-                    src="/images/logo-mark.png"
+                    src="/images/logo-mark.webp"
                     alt=""
                     width={28}
                     height={28}

@@ -11,9 +11,9 @@ const buttonVariants = cva(
         default:
           'bg-primary text-primary-foreground shadow-sm hover:bg-[#9E1260]',
         brand:
-          'fintegrita-cta-shimmer text-white shadow-md hover:brightness-110 animate-shimmer',
+          'fintegrita-cta-shimmer text-white shadow-md hover:brightness-110',
         whatsapp:
-          'bg-[#16A34A] text-white shadow-sm hover:bg-[#15803D]',
+          'bg-[#15803D] text-white shadow-sm hover:bg-[#166534]',
         outline:
           'border border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground',
         secondary:

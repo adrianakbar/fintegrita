@@ -33,8 +33,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+      <a
+        href="#konten-utama"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+      >
+        Lewati ke konten utama
+      </a>
       <Navbar />
-      <main>
+      <main id="konten-utama">
         <HeroSection onSelectClientTab={setActiveClientTab} />
         <ClientDemoShowcase
           activeTab={activeClientTab}

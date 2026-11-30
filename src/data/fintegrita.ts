@@ -66,7 +66,7 @@ export const FINCODE_HIGHLIGHTS: FincodeHighlightItem[] = [
     title: 'Petualangan Coding 3D & Rintangan',
     description:
       'Anak memilih karakter Hewan atau Orang, menyusun instruksi visual, dan mengarahkan karakter melewati rintangan di peta 3D.',
-    image: '/images/fincode/fincode-kid-3d.png',
+    image: '/images/fincode/fincode-kid-3d.webp',
   },
   {
     id: 'fincode-login',
@@ -74,7 +74,7 @@ export const FINCODE_HIGHLIGHTS: FincodeHighlightItem[] = [
     title: 'Portal Masuk & Daftar FINCODE LMS',
     description:
       'Gerbang login dan pendaftaran untuk Anak, Orang Tua, dan Guru dengan pemantauan progres serta rapor belajar real-time.',
-    image: '/images/fincode/fincode-login.png',
+    image: '/images/fincode/fincode-login.webp',
   },
 ]
 
@@ -119,8 +119,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     client: 'Koperasi Sekolah Ar-Roudhoh',
     title: 'Dashboard Grafik Simpanan, Pinjaman & Penjualan',
     subtitle: 'Visualisasi grafik 6 bulan terakhir untuk simpanan, status pinjaman, penjualan, dan aktivitas real-time.',
-    image: '/images/clients/arroudhoh-dashboard.png',
-    mobileImage: '/images/clients/arroudhoh-mobile-dashboard.png',
+    image: '/images/clients/arroudhoh-dashboard.webp',
+    mobileImage: '/images/clients/arroudhoh-mobile-dashboard.webp',
     badge: 'Klien 01 · Dashboard Grafik',
   },
   {
@@ -128,8 +128,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     client: 'Strawberry Preschool & Daycare',
     title: 'Portal Wali Murid & Tagihan SPP Strawberry',
     subtitle: 'Laporan aktivitas harian anak, catatan guru, bukti transfer SPP, dan galeri foto.',
-    image: '/images/clients/strawberry-parent-portal.png',
-    mobileImage: '/images/clients/strawberry-parent-mobile.png',
+    image: '/images/clients/strawberry-parent-portal.webp',
+    mobileImage: '/images/clients/strawberry-parent-mobile.webp',
     badge: 'Klien 02 · Portal Wali Murid',
   },
   {
@@ -137,8 +137,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     client: 'Koperasi Sekolah Ar-Roudhoh',
     title: 'Manajemen Pesanan & E-Katalog Koperasi',
     subtitle: 'Daftar pesanan anggota, status pembayaran lunas/menunggu, dan stok unit usaha.',
-    image: '/images/clients/arroudhoh-admin-orders.png',
-    mobileImage: '/images/clients/arroudhoh-mobile-orders.png',
+    image: '/images/clients/arroudhoh-admin-orders.webp',
+    mobileImage: '/images/clients/arroudhoh-mobile-orders.webp',
     badge: 'Klien 01 · Transaksi',
   },
   {
@@ -146,8 +146,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     client: 'Strawberry Preschool & Daycare',
     title: 'Website Profil & Pendaftaran Strawberry',
     subtitle: 'Informasi program kelas, jadwal school tour, dan pendaftaran langsung ke WhatsApp.',
-    image: '/images/clients/strawberry-preschool.png',
-    mobileImage: '/images/clients/strawberry-parent-mobile.png',
+    image: '/images/clients/strawberry-preschool.webp',
+    mobileImage: '/images/clients/strawberry-parent-mobile.webp',
     badge: 'Klien 02 · Web Sekolah',
   },
 ]
@@ -161,8 +161,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     title: 'Dashboard Grafik Simpanan, Pinjaman & Penjualan Real-Time',
     description:
       'Pengurus memantau grafik tren simpanan 6 bulan terakhir, statistik pinjaman berdasarkan status (Pending, Aktif, Lunas), tren penjualan unit toko, serta log aktivitas terbaru.',
-    desktopImage: '/images/clients/arroudhoh-dashboard.png',
-    mobileImage: '/images/clients/arroudhoh-mobile-dashboard.png',
+    desktopImage: '/images/clients/arroudhoh-dashboard.webp',
+    mobileImage: '/images/clients/arroudhoh-mobile-dashboard.webp',
     highlights: [
       'Grafik tren simpanan & penjualan 6 bulan terakhir secara otomatis',
       'Bar chart status pinjaman (Pending, Aktif, Lunas, Ditolak, Terlambat)',
@@ -177,8 +177,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     title: 'Manajemen Pesanan, Simpanan & Pengeluaran Koperasi',
     description:
       'Pengurus koperasi Ar-Roudhoh memantau daftar pesanan barang anggota, memverifikasi pembayaran, serta mengelola simpanan, pinjaman, dan pengeluaran dalam satu panel.',
-    desktopImage: '/images/clients/arroudhoh-admin-orders.png',
-    mobileImage: '/images/clients/arroudhoh-mobile-orders.png',
+    desktopImage: '/images/clients/arroudhoh-admin-orders.webp',
+    mobileImage: '/images/clients/arroudhoh-mobile-orders.webp',
     highlights: [
       'Daftar pesanan barang real-time dengan filter status pembayaran',
       'Pengaturan simpanan, pinjaman, dan pengeluaran unit usaha',
@@ -193,8 +193,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     title: 'Daftar Produk Toko, Stok & Laporan Simpan Pinjam',
     description:
       'Menu lengkap untuk admin koperasi: Laporan Arus Kas, Laporan Barang & Inventaris, Laporan Simpan Pinjam, hingga manajemen kategori produk dan riwayat stok.',
-    desktopImage: '/images/clients/arroudhoh-admin-products.png',
-    mobileImage: '/images/clients/arroudhoh-mobile-products.png',
+    desktopImage: '/images/clients/arroudhoh-admin-products.webp',
+    mobileImage: '/images/clients/arroudhoh-mobile-products.webp',
     highlights: [
       'Pencatatan harga beli, harga jual, dan stok tersedia per unit',
       'Laporan Arus Kas & Simpan Pinjam langsung dari data transaksi',
@@ -209,8 +209,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     title: 'Riwayat Simpanan Pokok, Wajib, Sukarela & Pinjaman',
     description:
       'Setiap anggota koperasi dapat login mandiri dari desktop atau HP untuk melihat mutasi setoran simpanan serta mengajukan dan memantau pinjaman secara transparan.',
-    desktopImage: '/images/clients/arroudhoh-anggota-simpanan.png',
-    mobileImage: '/images/clients/arroudhoh-mobile-simpanan.png',
+    desktopImage: '/images/clients/arroudhoh-anggota-simpanan.webp',
+    mobileImage: '/images/clients/arroudhoh-mobile-simpanan.webp',
     highlights: [
       'Nomor transaksi terstruktur per jenis simpanan (SP, SW, SS)',
       'Riwayat nominal dan status verifikasi langsung dari buku besar',
@@ -225,8 +225,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     title: 'Laporan Harian Anak, Catatan Guru & Tagihan SPP',
     description:
       'Orang tua memantau kehadiran, suhu tubuh, makan siang, tidur siang, mood anak, dan galeri foto kelas, sekaligus menerima rincian tagihan SPP dan mengunggah bukti transfer.',
-    desktopImage: '/images/clients/strawberry-parent-portal.png',
-    mobileImage: '/images/clients/strawberry-parent-mobile.png',
+    desktopImage: '/images/clients/strawberry-parent-portal.webp',
+    mobileImage: '/images/clients/strawberry-parent-mobile.webp',
     highlights: [
       'Kartu status tagihan SPP bulanan + unggah bukti transfer langsung',
       'Catatan guru harian dan timeline aktivitas dengan foto kegiatan',
@@ -241,8 +241,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     title: 'Website Profil Lembaga & Booking School Tour',
     description:
       'Website resmi Strawberry Preschool & Daycare menampilkan program kelas, fasilitas sekolah, profil pengajar, FAQ, dan formulir school tour yang terhubung ke WhatsApp.',
-    desktopImage: '/images/clients/strawberry-preschool.png',
-    mobileImage: '/images/clients/strawberry-parent-mobile.png',
+    desktopImage: '/images/clients/strawberry-preschool.webp',
+    mobileImage: '/images/clients/strawberry-parent-mobile.webp',
     highlights: [
       'Dukungan dwibahasa (ID / EN) untuk profil sekolah modern',
       'Galeri kegiatan siswa dan rincian program usia dini',
@@ -350,32 +350,32 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Novita Nurul Islami, S.Pd., M.Pd.',
     role: 'Direktur Utama, Executive Leadership',
-    image: '/images/team/novita_v4.png',
+    image: '/images/team/novita_v4.webp',
   },
   {
     name: 'Ravika Mutiara Savitrah, SE, M.S.Ak., CPIA., CRP.',
     role: 'Kepala Divisi Finance & Accounting',
-    image: '/images/team/ravika_v4.png',
+    image: '/images/team/ravika_v4.webp',
   },
   {
     name: 'Maulida Dwi Agustiningsih, S.Kom., M.T.I., M.I.M.',
     role: 'Kepala Divisi Tech & Product',
-    image: '/images/team/maulida_v4.png',
+    image: '/images/team/maulida_v4.webp',
   },
   {
     name: 'Adrian Akbar Ramadhani',
     role: 'Core Architect, IT & App Development',
-    image: '/images/team/adrian_v4.png',
+    image: '/images/team/adrian_v4.webp',
   },
   {
     name: 'Putri Catur Ayu Lestari, S.EI., M.A.',
     role: 'Kepala Divisi Business Dev & Islamic',
-    image: '/images/team/putri_v4.png',
+    image: '/images/team/putri_v4.webp',
   },
   {
     name: 'Maulana Alfan Fathoni, S.Pd.',
     role: 'Kepala Divisi Brand & Creative',
-    image: '/images/team/maulana_v4.png',
+    image: '/images/team/maulana_v4.webp',
   },
 ]
 

@@ -45,10 +45,10 @@ export function ClientDemoShowcase({
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Lihat sistem nyata yang sudah berjalan di klien
             </h2>
-            <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            <p className="text-pretty mt-3 text-base text-muted-foreground sm:text-lg">
               Pilih modul dari implementasi resmi{' '}
               <strong className="font-semibold text-foreground">
                 Web Koperasi Sekolah Ar-Roudhoh
@@ -56,23 +56,23 @@ export function ClientDemoShowcase({
               dan{' '}
               <strong className="font-semibold text-foreground">
                 Strawberry Preschool &amp; Daycare
-              </strong>
-              . Dapat diakses dari laptop, tablet, maupun HP.
+              </strong>{' '}
+              yang siap diakses melalui desktop, tablet, maupun ponsel.
             </p>
           </div>
 
           {/* Device Compatibility Pill Strip */}
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-foreground">
-              <Monitor className="h-3.5 w-3.5 text-[#BD1874]" aria-hidden="true" />
+              <Monitor className="h-3.5 w-3.5 text-fintegrita-bright dark:text-fintegrita-light" aria-hidden="true" />
               Desktop
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-foreground">
-              <Tablet className="h-3.5 w-3.5 text-[#630C66] dark:text-[#DF2C8B]" aria-hidden="true" />
+              <Tablet className="h-3.5 w-3.5 text-fintegrita-mid dark:text-fintegrita-light" aria-hidden="true" />
               Tablet
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-foreground">
-              <Smartphone className="h-3.5 w-3.5 text-[#BD1874]" aria-hidden="true" />
+              <Smartphone className="h-3.5 w-3.5 text-fintegrita-bright dark:text-fintegrita-light" aria-hidden="true" />
               Smartphone
             </span>
           </div>
@@ -81,27 +81,27 @@ export function ClientDemoShowcase({
         <Tabs
           value={activeTab}
           onValueChange={onTabChange}
-          className="mt-10 grid items-start gap-8 lg:grid-cols-12"
+          className="mt-10 grid items-start gap-6 lg:grid-cols-12 lg:gap-8"
         >
-          {/* Left Role & Client Switcher */}
-          <TabsList className="flex h-auto w-full min-w-0 flex-col items-stretch gap-2 rounded-2xl bg-muted/70 p-2 lg:col-span-4">
+          {/* Left Role & Client Switcher (horizontal compact strip on mobile) */}
+          <TabsList className="flex h-auto w-full min-w-0 flex-row items-stretch justify-start gap-2 overflow-x-auto rounded-2xl bg-muted/70 p-2 lg:col-span-4 lg:flex-col lg:overflow-visible">
             {CLIENT_SHOWCASE_TABS.map((item) => {
               const isSelected = item.id === activeTab
               return (
                 <TabsTrigger
                   key={item.id}
                   value={item.id}
-                  className={`flex w-full min-w-0 flex-col items-start gap-1 whitespace-normal rounded-xl border px-4 py-3.5 text-left transition-colors ${
+                  className={`flex min-w-[230px] shrink-0 flex-col items-start gap-1 whitespace-normal rounded-xl border px-4 py-3 text-left transition-colors lg:w-full lg:min-w-0 lg:py-3.5 ${
                     isSelected
-                      ? 'border-[#BD1874]/40 bg-card text-foreground shadow-sm'
+                      ? 'border-fintegrita-bright/40 bg-card text-foreground shadow-sm'
                       : 'border-transparent bg-transparent text-muted-foreground hover:bg-card/60 hover:text-foreground'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#BD1874] dark:text-[#DF2C8B]">
+                    <span className="text-xs font-semibold text-fintegrita-bright dark:text-fintegrita-light">
                       {item.client}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#BD1874]/10 px-2 py-0.5 text-[10px] font-semibold text-[#9E1260] dark:text-[#F48BC1]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-fintegrita-bright/10 px-2 py-0.5 text-[11px] font-semibold text-[#9E1260] dark:text-[#F48BC1]">
                       <Smartphone className="h-3 w-3" aria-hidden="true" />
                       Desktop + HP
                     </span>
@@ -123,15 +123,13 @@ export function ClientDemoShowcase({
               <TabsContent key={item.id} value={item.id} className="mt-0">
                 <div className="fintegrita-shadow relative rounded-3xl border border-border bg-background p-4 pb-6 sm:p-6 sm:pb-10">
                   <div className="relative">
-                    {/* Browser Mockup */}
+                    {/* Browser Frame */}
                     <div className="overflow-hidden rounded-2xl border border-border bg-[#1B0A2B]">
-                      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#250543] px-3 py-2.5 text-xs text-white/80 sm:gap-3 sm:px-4">
-                        <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
-                          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                        </div>
-                        <Badge className="shrink-0 bg-[#BD1874] text-white hover:bg-[#BD1874]">
+                      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#250543] px-3.5 py-2.5 text-xs text-white/90 sm:gap-3 sm:px-4">
+                        <span className="truncate font-semibold">
+                          {item.client} · {item.roleLabel}
+                        </span>
+                        <Badge className="shrink-0 bg-fintegrita-bright text-white hover:bg-fintegrita-bright">
                           Produksi
                         </Badge>
                       </div>
@@ -151,9 +149,12 @@ export function ClientDemoShowcase({
                         <img
                           src={item.desktopImage}
                           alt={`Screenshot ${item.title}`}
+                          width={1600}
+                          height={1000}
+                          loading="lazy"
                           className="aspect-[16/10] w-full object-cover object-top"
                         />
-                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#250543]/85 px-3 py-1.5 text-xs font-semibold text-white shadow-md transition-colors group-hover:bg-[#BD1874]">
+                        <span className="absolute bottom-3 left-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#250543]/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors group-hover:bg-fintegrita-bright">
                           <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                           Klik untuk zoom
                         </span>
@@ -170,17 +171,20 @@ export function ClientDemoShowcase({
                           image: item.mobileImage,
                         })
                       }
-                      className="mx-auto mt-5 block w-52 overflow-hidden rounded-[30px] border-[6px] border-[#250543] bg-white shadow-[0_24px_50px_-12px_rgba(37,5,67,0.48)] ring-2 ring-[#BD1874]/40 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:absolute sm:-bottom-5 sm:right-4 sm:mx-0 sm:mt-0 sm:w-52 md:w-56"
+                      className="mx-auto mt-5 block w-52 overflow-hidden rounded-[30px] border-[6px] border-[#250543] bg-white shadow-2xl ring-2 ring-fintegrita-bright/40 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:absolute sm:-bottom-5 sm:right-4 sm:mx-0 sm:mt-0 sm:w-52 md:w-56"
                       aria-label={`Perbesar tampilan HP ${item.title}`}
                     >
-                      <div className="flex items-center justify-between bg-[#250543] px-3.5 py-1.5 text-[10px] font-semibold text-white/90">
+                      <div className="flex items-center justify-between bg-[#250543] px-3.5 py-1.5 text-[11px] font-semibold text-white/90">
                         <span>Mobile</span>
-                        <span className="h-1.5 w-10 rounded-full bg-white/30" />
+                        <span className="h-1.5 w-10 rounded-full bg-white/30" aria-hidden="true" />
                         <span>100%</span>
                       </div>
                       <img
                         src={item.mobileImage}
                         alt={`Tampilan mobile ${item.title}`}
+                        width={540}
+                        height={960}
+                        loading="lazy"
                         className="aspect-[9/16] w-full object-cover object-top"
                       />
                     </button>
@@ -199,10 +203,10 @@ export function ClientDemoShowcase({
                     setLightboxItem({
                       title: 'E-Katalog Produk Koperasi Ar-Roudhoh',
                       subtitle: 'Koperasi Sekolah Ar-Roudhoh · Katalog Sembako & Keranjang',
-                      image: '/images/clients/arroudhoh-anggota-katalog.png',
+                      image: '/images/clients/arroudhoh-anggota-katalog.webp',
                     })
                   }
-                  className="rounded-full border border-border bg-card px-3 py-1 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="min-h-10 rounded-full border border-border bg-card px-3.5 py-2 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   E-Katalog Anggota
                 </button>
@@ -212,10 +216,10 @@ export function ClientDemoShowcase({
                     setLightboxItem({
                       title: 'Log Aktivitas Audit Trail Koperasi Ar-Roudhoh',
                       subtitle: 'Koperasi Sekolah Ar-Roudhoh · Immutable Activity Log',
-                      image: '/images/clients/arroudhoh-admin-log.png',
+                      image: '/images/clients/arroudhoh-admin-log.webp',
                     })
                   }
-                  className="rounded-full border border-border bg-card px-3 py-1 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="min-h-10 rounded-full border border-border bg-card px-3.5 py-2 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Audit Log Admin
                 </button>
