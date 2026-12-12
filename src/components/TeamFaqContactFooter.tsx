@@ -264,6 +264,8 @@ export function ContactAndBannerSection() {
                     <Input
                       id="demoName"
                       required
+                      maxLength={100}
+                      autoComplete="name"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'demoName-error' : undefined}
                       value={name}
@@ -288,6 +290,8 @@ export function ContactAndBannerSection() {
                       id="demoPhone"
                       type="tel"
                       inputMode="tel"
+                      autoComplete="tel"
+                      maxLength={20}
                       required
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? 'demoPhone-error' : undefined}
@@ -312,6 +316,8 @@ export function ContactAndBannerSection() {
                     <Input
                       id="demoOrg"
                       required
+                      maxLength={100}
+                      autoComplete="organization"
                       aria-invalid={Boolean(errors.org)}
                       aria-describedby={errors.org ? 'demoOrg-error' : undefined}
                       value={org}
@@ -350,11 +356,18 @@ export function ContactAndBannerSection() {
                   <Textarea
                     id="demoNotes"
                     rows={3}
+                    maxLength={1000}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Ceritakan kebutuhan pembukuan koperasi, portal wali murid, kasir POS, atau website lembaga Anda..."
                   />
                 </div>
+
+                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                  Dengan menekan tombol di bawah, detail permintaan Anda diteruskan ke WhatsApp
+                  FINTEGRITA untuk keperluan demo &amp; proposal. Mohon tidak menulis data sensitif
+                  (password, nomor rekening, dsb.) di formulir ini.
+                </p>
 
                 <Button type="submit" variant="brand" size="lg" className="w-full">
                   <Send className="h-4 w-4" aria-hidden="true" />
