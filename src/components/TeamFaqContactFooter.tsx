@@ -580,6 +580,16 @@ export function Footer({
                 </a>
               </li>
               <li>
+                <a href="#klien" className="transition-colors hover:text-fintegrita-soft">
+                  Berkah Net
+                </a>
+              </li>
+              <li>
+                <a href="#klien" className="transition-colors hover:text-fintegrita-soft">
+                  ALÉZORA
+                </a>
+              </li>
+              <li>
                 <a href="#tim" className="transition-colors hover:text-fintegrita-soft">
                   Tim Inti FINTEGRITA
                 </a>

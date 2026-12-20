@@ -282,12 +282,12 @@ export function HeroSection({ onSelectClientTab }: HeroSectionProps) {
           id="klien"
           className="fintegrita-shadow mt-12 rounded-3xl border-border/90 px-6 py-6 sm:px-8 sm:py-7"
         >
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <h2 className="text-balance text-center text-lg font-extrabold text-foreground sm:text-xl md:text-left">
-              Dipercaya oleh klien lembaga aktif di Jember
+          <div className="flex flex-col items-center gap-6">
+            <h2 className="text-balance text-center text-lg font-extrabold text-foreground sm:text-xl">
+              Dipercaya oleh klien lembaga &amp; bisnis aktif
             </h2>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <div className="grid w-full grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               <button
                 type="button"
                 onClick={() => {
@@ -296,15 +296,15 @@ export function HeroSection({ onSelectClientTab }: HeroSectionProps) {
                 }}
                 aria-label="Lihat demo Koperasi Sekolah Ar-Roudhoh"
                 title="Koperasi Sekolah Ar-Roudhoh"
-                className="group flex h-24 w-44 items-center justify-center rounded-2xl border border-border bg-white px-5 py-3 shadow-sm transition-transform hover:-translate-y-0.5 hover:border-fintegrita-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex h-24 w-full items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 shadow-sm transition-transform hover:-translate-y-0.5 hover:border-fintegrita-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5"
               >
                 <img
                   src="/images/clients/logo-arroudhoh.webp"
                   alt="Logo Koperasi Sekolah Ar-Roudhoh"
-                  width={136}
-                  height={64}
+                  width={256}
+                  height={256}
                   loading="lazy"
-                  className="h-16 w-auto object-contain"
+                  className="max-h-16 w-auto object-contain"
                 />
               </button>
 
@@ -316,17 +316,45 @@ export function HeroSection({ onSelectClientTab }: HeroSectionProps) {
                 }}
                 aria-label="Lihat demo Strawberry Preschool & Daycare"
                 title="Strawberry Preschool & Daycare"
-                className="group flex h-24 w-52 items-center justify-center rounded-2xl border border-border bg-white px-5 py-3 shadow-sm transition-transform hover:-translate-y-0.5 hover:border-fintegrita-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex h-24 w-full items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 shadow-sm transition-transform hover:-translate-y-0.5 hover:border-fintegrita-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5"
               >
                 <img
                   src="/images/clients/logo-strawberry.webp"
                   alt="Logo Strawberry Preschool & Daycare"
-                  width={160}
-                  height={64}
+                  width={534}
+                  height={256}
                   loading="lazy"
-                  className="h-16 w-auto object-contain"
+                  className="max-h-16 w-auto object-contain"
                 />
               </button>
+
+              <div
+                title="Berkah Net"
+                className="flex h-24 w-full items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 shadow-sm sm:px-5"
+              >
+                <img
+                  src="/images/clients/logo-berkah-net.webp"
+                  alt="Logo Berkah Net"
+                  width={560}
+                  height={178}
+                  loading="lazy"
+                  className="max-h-14 w-auto object-contain"
+                />
+              </div>
+
+              <div
+                title="ALÉZORA"
+                className="flex h-24 w-full items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 shadow-sm sm:px-5"
+              >
+                <img
+                  src="/images/clients/logo-alezora.webp"
+                  alt="Logo ALÉZORA"
+                  width={382}
+                  height={373}
+                  loading="lazy"
+                  className="max-h-16 w-auto object-contain"
+                />
+              </div>
             </div>
           </div>
         </Card>
