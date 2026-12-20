@@ -39,6 +39,7 @@ import {
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
 } from '@/data/fintegrita'
+import { getScrollBehavior } from '@/lib/utils'
 
 export function TeamSection() {
   return (
@@ -63,7 +64,7 @@ export function TeamSection() {
               key={member.name}
               className="overflow-hidden transition-colors hover:border-fintegrita-bright/40"
             >
-              <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#F5ECF9] to-[#EADAF2] dark:from-[#250543] dark:to-[#18052A]">
+              <div className="fintegrita-avatar-bg aspect-[4/5] w-full overflow-hidden">
                 <img
                   src={member.image}
                   alt={member.name}
@@ -77,7 +78,7 @@ export function TeamSection() {
                 <h3 className="text-balance text-base font-bold leading-snug text-foreground">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-xs font-semibold text-fintegrita-bright dark:text-fintegrita-light">
+                <p className="mt-1 text-xs font-semibold text-fintegrita-bright dark:text-fintegrita-soft">
                   {member.role}
                 </p>
               </div>
@@ -116,11 +117,16 @@ export function FaqSection() {
   )
 }
 
-export function ContactAndBannerSection() {
+export function ContactAndBannerSection({
+  service,
+  onServiceChange,
+}: {
+  service: string
+  onServiceChange: (next: string) => void
+}) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [org, setOrg] = useState('')
-  const [service, setService] = useState(SERVICE_OPTIONS[0])
   const [notes, setNotes] = useState('')
   const [errors, setErrors] = useState<{
     name?: string
@@ -131,7 +137,7 @@ export function ContactAndBannerSection() {
     waUrl: string
     message: string
   } | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -154,6 +160,14 @@ export function ContactAndBannerSection() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
+      const firstInvalidId = nextErrors.name
+        ? 'demoName'
+        : nextErrors.phone
+          ? 'demoPhone'
+          : 'demoOrg'
+      window.requestAnimationFrame(() => {
+        document.getElementById(firstInvalidId)?.focus()
+      })
       return
     }
 
@@ -162,7 +176,7 @@ export function ContactAndBannerSection() {
     const waUrl = buildWhatsAppUrl(message)
 
     setSubmittedState({ waUrl, message })
-    setCopied(false)
+    setCopyStatus('idle')
     window.open(waUrl, '_blank', 'noopener,noreferrer')
   }
 
@@ -170,9 +184,9 @@ export function ContactAndBannerSection() {
     if (!submittedState) return
     try {
       await navigator.clipboard.writeText(submittedState.message)
-      setCopied(true)
+      setCopyStatus('copied')
     } catch {
-      setCopied(false)
+      setCopyStatus('error')
     }
   }
 
@@ -200,7 +214,7 @@ export function ContactAndBannerSection() {
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-fintegrita-bright/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-bright/10 text-fintegrita-bright dark:text-fintegrita-light">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-bright/10 text-fintegrita-bright dark:text-fintegrita-soft">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -219,9 +233,9 @@ export function ContactAndBannerSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-[#15803D]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-whatsapp/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#15803D]/10 text-[#15803D] dark:text-emerald-400">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-whatsapp/10 text-whatsapp dark:text-emerald-400">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -235,7 +249,7 @@ export function ContactAndBannerSection() {
                 </a>
 
                 <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-background/70 p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-mid/10 text-fintegrita-mid dark:text-[#F48BC1]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-mid/10 text-fintegrita-mid dark:text-fintegrita-soft">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -263,9 +277,10 @@ export function ContactAndBannerSection() {
                     </Label>
                     <Input
                       id="demoName"
+                      name="name"
+                      autoComplete="name"
                       required
                       maxLength={100}
-                      autoComplete="name"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'demoName-error' : undefined}
                       value={name}
@@ -288,6 +303,7 @@ export function ContactAndBannerSection() {
                     </Label>
                     <Input
                       id="demoPhone"
+                      name="tel"
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel"
@@ -315,9 +331,10 @@ export function ContactAndBannerSection() {
                     </Label>
                     <Input
                       id="demoOrg"
+                      name="organization"
+                      autoComplete="organization"
                       required
                       maxLength={100}
-                      autoComplete="organization"
                       aria-invalid={Boolean(errors.org)}
                       aria-describedby={errors.org ? 'demoOrg-error' : undefined}
                       value={org}
@@ -336,7 +353,7 @@ export function ContactAndBannerSection() {
 
                   <div className="min-w-0 space-y-2">
                     <Label htmlFor="demoService">Layanan yang Dibutuhkan</Label>
-                    <Select value={service} onValueChange={setService}>
+                    <Select value={service} onValueChange={onServiceChange}>
                       <SelectTrigger id="demoService" className="w-full min-w-0">
                         <SelectValue placeholder="Pilih layanan" />
                       </SelectTrigger>
@@ -363,7 +380,7 @@ export function ContactAndBannerSection() {
                   />
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   Dengan menekan tombol di bawah, detail permintaan Anda diteruskan ke WhatsApp
                   FINTEGRITA untuk keperluan demo &amp; proposal. Mohon tidak menulis data sensitif
                   (password, nomor rekening, dsb.) di formulir ini.
@@ -402,7 +419,7 @@ export function ContactAndBannerSection() {
                         size="sm"
                         onClick={handleCopyMessage}
                       >
-                        {copied ? (
+                        {copyStatus === 'copied' ? (
                           <>
                             <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                             Pesan Tersalin
@@ -415,6 +432,11 @@ export function ContactAndBannerSection() {
                         )}
                       </Button>
                     </div>
+                    {copyStatus === 'error' && (
+                      <p role="alert" className="mt-2 text-xs font-medium text-destructive">
+                        Gagal menyalin otomatis. Silakan gunakan tombol Buka WhatsApp Sekarang di atas.
+                      </p>
+                    )}
                   </div>
                 )}
               </form>
@@ -424,7 +446,7 @@ export function ContactAndBannerSection() {
       </section>
 
       {/* Bottom Gradient CTA Banner */}
-      <section className="bg-gradient-to-br from-[#250543] via-[#630C66] to-[#BD1874] py-16 text-white">
+      <section className="bg-gradient-to-br from-fintegrita-dark via-fintegrita-mid to-fintegrita-bright py-16 text-white">
         <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6">
           <h2 className="text-balance mx-auto max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
             Siap merapikan pembukuan dan portal digital lembaga Anda?
@@ -461,9 +483,13 @@ export function ContactAndBannerSection() {
   )
 }
 
-export function Footer() {
+export function Footer({
+  onSelectClientTab,
+}: {
+  onSelectClientTab: (tabId: string) => void
+}) {
   return (
-    <footer className="bg-[#140326] py-14 pb-24 text-white/80 sm:pb-14">
+    <footer className="bg-fintegrita-footer py-14 pb-24 text-white/80 sm:pb-14">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -491,27 +517,27 @@ export function Footer() {
             <h3 className="text-sm font-bold text-white">Navigasi</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href="#demo" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#demo" className="transition-colors hover:text-fintegrita-soft">
                   Klien &amp; Demo
                 </a>
               </li>
               <li>
-                <a href="#sak-etap" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#sak-etap" className="transition-colors hover:text-fintegrita-soft">
                   Pembukuan SAK ETAP
                 </a>
               </li>
               <li>
-                <a href="#fitur" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#fitur" className="transition-colors hover:text-fintegrita-soft">
                   Fitur Utama
                 </a>
               </li>
               <li>
-                <a href="#modul" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#modul" className="transition-colors hover:text-fintegrita-soft">
                   Direktori Modul
                 </a>
               </li>
               <li>
-                <a href="#lisensi" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#lisensi" className="transition-colors hover:text-fintegrita-soft">
                   Model Lisensi
                 </a>
               </li>
@@ -520,10 +546,10 @@ export function Footer() {
                   href={ACADEMY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#DF2C8B]"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-fintegrita-soft"
                 >
                   <span>Fintegrita Academy</span>
-                  <span className="rounded-full bg-[#DF2C8B]/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#F9A8D4]">
+                  <span className="rounded-full bg-fintegrita-dark/70 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fintegrita-tint ring-1 ring-fintegrita-light/40">
                     Baru
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -536,22 +562,30 @@ export function Footer() {
             <h3 className="text-sm font-bold text-white">Klien Aktif</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href="#klien" className="transition-colors hover:text-[#DF2C8B]">
+                <a
+                  href="#demo"
+                  onClick={() => onSelectClientTab('arroudhoh-dashboard')}
+                  className="transition-colors hover:text-fintegrita-soft"
+                >
                   Koperasi Sekolah Ar-Roudhoh
                 </a>
               </li>
               <li>
-                <a href="#klien" className="transition-colors hover:text-[#DF2C8B]">
+                <a
+                  href="#demo"
+                  onClick={() => onSelectClientTab('strawberry-portal')}
+                  className="transition-colors hover:text-fintegrita-soft"
+                >
                   Strawberry Preschool &amp; Daycare
                 </a>
               </li>
               <li>
-                <a href="#tim" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#tim" className="transition-colors hover:text-fintegrita-soft">
                   Tim Inti FINTEGRITA
                 </a>
               </li>
               <li>
-                <a href="#faq" className="transition-colors hover:text-[#DF2C8B]">
+                <a href="#faq" className="transition-colors hover:text-fintegrita-soft">
                   FAQ &amp; Pertanyaan
                 </a>
               </li>
@@ -563,7 +597,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 break-words text-sm text-white/75">
               <li>{WHATSAPP_DISPLAY}</li>
               <li>{CONTACT_EMAIL}</li>
-              <li>Tegalgede, Sumbersari, Jember, Jawa Timur</li>
+              <li>Tegalgede, Sumbersari, Jember, Jawa&nbsp;Timur</li>
             </ul>
           </div>
         </div>
@@ -609,7 +643,7 @@ export function FloatingDock({
   }, [])
 
   const showTop = scrollPercent > 0.08
-  const circumference = 2 * Math.PI * 16
+  const circumference = 2 * Math.PI * 18
   const dashOffset = circumference * (1 - scrollPercent)
 
   return (
@@ -621,7 +655,7 @@ export function FloatingDock({
           onClick={onToggleTheme}
           aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
           title={isDark ? 'Mode terang' : 'Mode gelap'}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {isDark ? (
             <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
@@ -633,35 +667,36 @@ export function FloatingDock({
         {showTop && (
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => window.scrollTo({ top: 0, behavior: getScrollBehavior() })}
             aria-label="Kembali ke atas"
             title="Kembali ke atas"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <svg
-              className="absolute inset-0 h-10 w-10 -rotate-90"
-              viewBox="0 0 40 40"
+              className="absolute inset-0 h-11 w-11 -rotate-90"
+              viewBox="0 0 44 44"
               aria-hidden="true"
             >
               <circle
-                cx="20"
-                cy="20"
-                r="16"
+                cx="22"
+                cy="22"
+                r="18"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 className="text-border"
               />
               <circle
-                cx="20"
-                cy="20"
-                r="16"
+                cx="22"
+                cy="22"
+                r="18"
                 fill="none"
-                stroke="#BD1874"
+                stroke="currentColor"
                 strokeWidth="2.5"
                 strokeDasharray={circumference}
                 strokeDashoffset={dashOffset}
                 strokeLinecap="round"
+                className="text-fintegrita-bright dark:text-fintegrita-soft"
               />
             </svg>
             <ArrowUp className="relative h-4 w-4" aria-hidden="true" />
@@ -669,7 +704,7 @@ export function FloatingDock({
         )}
       </div>
 
-      {/* WhatsApp FAB (WCAG AA compliant #15803D) */}
+      {/* WhatsApp FAB (WCAG AA compliant token) */}
       <a
         href={buildWhatsAppUrl(
           'Halo FINTEGRITA, saya ingin bertanya tentang pembuatan software / website.'
@@ -677,11 +712,11 @@ export function FloatingDock({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat WhatsApp FINTEGRITA"
-        className="group relative flex h-12 w-12 items-center justify-center gap-2.5 rounded-full bg-[#15803D] text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2 sm:h-14 sm:w-auto sm:px-4"
+        className="group relative flex h-12 w-12 items-center justify-center gap-2.5 rounded-full bg-whatsapp text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2 sm:h-14 sm:w-auto sm:px-4"
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full bg-[#15803D] motion-safe:animate-wa-pulse"
+          className="pointer-events-none absolute inset-0 rounded-full bg-whatsapp motion-safe:animate-wa-pulse"
         />
         <MessageCircle className="relative h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true" />
         <span className="relative hidden sm:inline">Chat WhatsApp</span>

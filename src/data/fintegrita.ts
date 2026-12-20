@@ -4,7 +4,10 @@ export interface HeroSlide {
   title: string
   subtitle: string
   image: string
-  mobileImage: string
+  mobileImage?: string
+  mobileFit?: 'cover' | 'contain'
+  desktopWidth: number
+  desktopHeight: number
   badge: string
 }
 
@@ -16,7 +19,10 @@ export interface ClientShowcaseTab {
   title: string
   description: string
   desktopImage: string
-  mobileImage: string
+  desktopWidth: number
+  desktopHeight: number
+  mobileImage?: string
+  mobileFit?: 'cover' | 'contain'
   highlights: string[]
 }
 
@@ -120,6 +126,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Dashboard Grafik Simpanan, Pinjaman & Penjualan',
     subtitle: 'Visualisasi grafik 6 bulan terakhir untuk simpanan, status pinjaman, penjualan, dan aktivitas real-time.',
     image: '/images/clients/arroudhoh-dashboard.webp',
+    desktopWidth: 1024,
+    desktopHeight: 640,
     mobileImage: '/images/clients/arroudhoh-mobile-dashboard.webp',
     badge: 'Klien 01 · Dashboard Grafik',
   },
@@ -129,7 +137,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Portal Wali Murid & Tagihan SPP Strawberry',
     subtitle: 'Laporan aktivitas harian anak, catatan guru, bukti transfer SPP, dan galeri foto.',
     image: '/images/clients/strawberry-parent-portal.webp',
+    desktopWidth: 1024,
+    desktopHeight: 640,
     mobileImage: '/images/clients/strawberry-parent-mobile.webp',
+    mobileFit: 'contain',
     badge: 'Klien 02 · Portal Wali Murid',
   },
   {
@@ -138,6 +149,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Manajemen Pesanan & E-Katalog Koperasi',
     subtitle: 'Daftar pesanan anggota, status pembayaran lunas/menunggu, dan stok unit usaha.',
     image: '/images/clients/arroudhoh-admin-orders.webp',
+    desktopWidth: 1280,
+    desktopHeight: 900,
     mobileImage: '/images/clients/arroudhoh-mobile-orders.webp',
     badge: 'Klien 01 · Transaksi',
   },
@@ -147,7 +160,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Website Profil & Pendaftaran Strawberry',
     subtitle: 'Informasi program kelas, jadwal school tour, dan pendaftaran langsung ke WhatsApp.',
     image: '/images/clients/strawberry-preschool.webp',
-    mobileImage: '/images/clients/strawberry-parent-mobile.webp',
+    desktopWidth: 1024,
+    desktopHeight: 640,
     badge: 'Klien 02 · Web Sekolah',
   },
 ]
@@ -162,6 +176,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     description:
       'Pengurus memantau grafik tren simpanan 6 bulan terakhir, statistik pinjaman berdasarkan status (Pending, Aktif, Lunas), tren penjualan unit toko, serta log aktivitas terbaru.',
     desktopImage: '/images/clients/arroudhoh-dashboard.webp',
+    desktopWidth: 1024,
+    desktopHeight: 640,
     mobileImage: '/images/clients/arroudhoh-mobile-dashboard.webp',
     highlights: [
       'Grafik tren simpanan & penjualan 6 bulan terakhir secara otomatis',
@@ -178,6 +194,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     description:
       'Pengurus koperasi Ar-Roudhoh memantau daftar pesanan barang anggota, memverifikasi pembayaran, serta mengelola simpanan, pinjaman, dan pengeluaran dalam satu panel.',
     desktopImage: '/images/clients/arroudhoh-admin-orders.webp',
+    desktopWidth: 1280,
+    desktopHeight: 900,
     mobileImage: '/images/clients/arroudhoh-mobile-orders.webp',
     highlights: [
       'Daftar pesanan barang real-time dengan filter status pembayaran',
@@ -194,6 +212,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     description:
       'Menu lengkap untuk admin koperasi: Laporan Arus Kas, Laporan Barang & Inventaris, Laporan Simpan Pinjam, hingga manajemen kategori produk dan riwayat stok.',
     desktopImage: '/images/clients/arroudhoh-admin-products.webp',
+    desktopWidth: 1280,
+    desktopHeight: 900,
     mobileImage: '/images/clients/arroudhoh-mobile-products.webp',
     highlights: [
       'Pencatatan harga beli, harga jual, dan stok tersedia per unit',
@@ -210,6 +230,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     description:
       'Setiap anggota koperasi dapat login mandiri dari desktop atau HP untuk melihat mutasi setoran simpanan serta mengajukan dan memantau pinjaman secara transparan.',
     desktopImage: '/images/clients/arroudhoh-anggota-simpanan.webp',
+    desktopWidth: 1280,
+    desktopHeight: 964,
     mobileImage: '/images/clients/arroudhoh-mobile-simpanan.webp',
     highlights: [
       'Nomor transaksi terstruktur per jenis simpanan (SP, SW, SS)',
@@ -226,7 +248,10 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     description:
       'Orang tua memantau kehadiran, suhu tubuh, makan siang, tidur siang, mood anak, dan galeri foto kelas, sekaligus menerima rincian tagihan SPP dan mengunggah bukti transfer.',
     desktopImage: '/images/clients/strawberry-parent-portal.webp',
+    desktopWidth: 1024,
+    desktopHeight: 640,
     mobileImage: '/images/clients/strawberry-parent-mobile.webp',
+    mobileFit: 'contain',
     highlights: [
       'Kartu status tagihan SPP bulanan + unggah bukti transfer langsung',
       'Catatan guru harian dan timeline aktivitas dengan foto kegiatan',
@@ -242,7 +267,8 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
     description:
       'Website resmi Strawberry Preschool & Daycare menampilkan program kelas, fasilitas sekolah, profil pengajar, FAQ, dan formulir school tour yang terhubung ke WhatsApp.',
     desktopImage: '/images/clients/strawberry-preschool.webp',
-    mobileImage: '/images/clients/strawberry-parent-mobile.webp',
+    desktopWidth: 1024,
+    desktopHeight: 640,
     highlights: [
       'Dukungan dwibahasa (ID / EN) untuk profil sekolah modern',
       'Galeri kegiatan siswa dan rincian program usia dini',

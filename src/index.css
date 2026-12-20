@@ -18,12 +18,36 @@
     --muted-foreground: 274 20% 41%;
     --accent: 327 77% 95%;
     --accent-foreground: 327 77% 36%;
-    --destructive: 0 84% 55%;
+    --destructive: 0 74% 43%;
     --destructive-foreground: 0 0% 100%;
     --border: 281 36% 89%;
     --input: 281 36% 85%;
     --ring: 327 77% 42%;
     --radius: 0.9rem;
+
+    /* Semantic brand & utility tokens (RGB channels for Tailwind opacity modifiers) */
+    --brand-dark: 37 5 67;         /* #250543 */
+    --brand-mid: 99 12 102;        /* #630C66 */
+    --brand-deep: 83 10 91;        /* #530A5B */
+    --brand-bright: 189 24 116;    /* #BD1874 */
+    --brand-hover: 158 18 96;      /* #9E1260 */
+    --brand-light: 223 44 139;     /* #DF2C8B */
+    --brand-soft: 244 139 193;     /* #F48BC1 */
+    --brand-tint: 251 207 232;     /* #FBCFE8 */
+    --brand-frame: 27 10 43;       /* #1B0A2B */
+    --brand-footer: 20 3 38;       /* #140326 */
+    --brand-overlay: 18 6 30;      /* #12061E */
+    --brand-surface: 253 251 254;  /* #FDFBFE */
+    --brand-border: 235 223 242;   /* #EBDFF2 */
+    --brand-plum: 82 9 86;         /* #520956 */
+    --brand-violet: 147 51 234;    /* #9333EA */
+    --whatsapp: 21 128 61;         /* #15803D */
+    --whatsapp-hover: 22 101 52;   /* #166534 */
+    --section-tint-from: #FBF5FE;
+    --section-tint-via: #FDFBFE;
+    --section-tint-to: #FCEAF4;
+    --avatar-from: #F5ECF9;
+    --avatar-to: #EADAF2;
   }
 
   .dark {
@@ -33,7 +57,7 @@
     --card-foreground: 285 60% 97%;
     --popover: 272 56% 11%;
     --popover-foreground: 285 60% 97%;
-    --primary: 328 73% 52%;
+    --primary: 328 73% 43%;
     --primary-foreground: 0 0% 100%;
     --secondary: 275 45% 18%;
     --secondary-foreground: 285 60% 95%;
@@ -41,11 +65,16 @@
     --muted-foreground: 280 24% 72%;
     --accent: 328 50% 20%;
     --accent-foreground: 328 85% 78%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84% 72%;
+    --destructive-foreground: 272 64% 7%;
     --border: 274 42% 21%;
     --input: 274 42% 24%;
     --ring: 328 73% 52%;
+    --section-tint-from: #1D0930;
+    --section-tint-via: #170726;
+    --section-tint-to: #290B31;
+    --avatar-from: #250543;
+    --avatar-to: #18052A;
   }
 
   html {
@@ -54,7 +83,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-[#BD1874] selection:text-white;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-fintegrita-bright selection:text-white;
     overflow-x: clip;
   }
 }
@@ -71,8 +100,25 @@
     radial-gradient(50% 60% at 92% 15%, rgba(99, 12, 102, 0.28) 0%, transparent 70%);
 }
 
+.fintegrita-section-tint {
+  background-image: linear-gradient(
+    135deg,
+    var(--section-tint-from) 0%,
+    var(--section-tint-via) 52%,
+    var(--section-tint-to) 100%
+  );
+}
+
+.fintegrita-avatar-bg {
+  background-image: linear-gradient(
+    180deg,
+    var(--avatar-from) 0%,
+    var(--avatar-to) 100%
+  );
+}
+
 .fintegrita-cta-shimmer {
-  background-image: linear-gradient(110deg, #630C66 0%, #BD1874 50%, #DF2C8B 100%);
+  background-image: linear-gradient(110deg, #520956 0%, #9E1260 55%, #B4156D 100%);
 }
 
 .fintegrita-shadow {
@@ -91,5 +137,16 @@
   .animate-wa-pulse,
   .animate-shimmer {
     animation: none !important;
+  }
+
+  [data-state='open'].data-\[state\=open\]\:animate-accordion-down,
+  [data-state='closed'].data-\[state\=closed\]\:animate-accordion-up,
+  [data-state='open'].data-\[state\=open\]\:animate-in,
+  [data-state='closed'].data-\[state\=closed\]\:animate-out {
+    animation: none !important;
+  }
+
+  .transition-transform {
+    transition-property: color, background-color, border-color, opacity !important;
   }
 }

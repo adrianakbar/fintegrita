@@ -34,7 +34,7 @@ function TrackIcon({ name }: { name: AcademyTrackItem['iconName'] }) {
   const Icon = icons[name]
 
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#F9A8D4]">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fintegrita-dark/45 text-fintegrita-tint">
       <Icon className="h-5 w-5" aria-hidden="true" />
     </div>
   )
@@ -52,20 +52,20 @@ export function AcademySpotlight() {
       className="border-t border-border/60 bg-background py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#250543] via-[#530A5B] to-[#BD1874] p-7 text-white shadow-2xl sm:p-10 lg:p-12">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-fintegrita-dark via-fintegrita-deep to-fintegrita-bright p-7 text-white shadow-2xl sm:p-10 lg:p-12">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#DF2C8B]/30 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-fintegrita-light/30 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#9333EA]/25 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-fintegrita-violet/25 blur-3xl"
             aria-hidden="true"
           />
 
           <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white">
-                <Sparkles className="h-3.5 w-3.5 text-[#F9A8D4]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-fintegrita-dark/45 px-3.5 py-1.5 text-xs font-semibold text-white">
+                <Sparkles className="h-3.5 w-3.5 text-fintegrita-tint" aria-hidden="true" />
                 <span>Unit Edukasi · academy.fintegrita.com</span>
               </div>
 
@@ -86,7 +86,7 @@ export function AcademySpotlight() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-white text-[#250543] shadow-lg hover:bg-white/90"
+                  className="bg-white text-fintegrita-dark shadow-lg hover:bg-white/90"
                 >
                   <a
                     href={ACADEMY_URL}
@@ -126,7 +126,7 @@ export function AcademySpotlight() {
                 >
                   <TrackIcon name={track.iconName} />
                   <div className="min-w-0">
-                    <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-[#FBCFE8]">
+                    <span className="inline-block rounded-full bg-fintegrita-dark/60 px-2.5 py-0.5 text-xs font-semibold text-fintegrita-tint">
                       {track.badge}
                     </span>
                     <h3 className="mt-1.5 text-base font-bold text-white">
@@ -153,21 +153,21 @@ export function AcademySpotlight() {
                   <button
                     type="button"
                     onClick={() => setLightboxItem(item)}
-                    className="group relative block w-full overflow-hidden rounded-2xl bg-[#1B0A2B] text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="group relative block w-full overflow-hidden rounded-2xl bg-fintegrita-frame text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label={`Perbesar screenshot ${item.title}`}
                   >
                     <img
                       src={item.image}
                       alt={`Screenshot ${item.title} — FINCODE LMS`}
-                      width={1600}
-                      height={1000}
+                      width={1024}
+                      height={640}
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#250543]/90 px-3 py-1 text-xs font-semibold text-white">
+                    <span className="absolute left-3 top-3 rounded-full bg-fintegrita-dark/90 px-3 py-1 text-xs font-semibold text-white">
                       {item.badge}
                     </span>
-                    <span className="absolute bottom-3 left-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#250543]/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors group-hover:bg-fintegrita-bright">
+                    <span className="absolute bottom-3 left-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-fintegrita-dark/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors group-hover:bg-fintegrita-bright sm:min-h-9">
                       <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                       Perbesar Tampilan
                     </span>

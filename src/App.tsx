@@ -12,24 +12,31 @@ import {
   Footer,
   TeamSection,
 } from '@/components/TeamFaqContactFooter'
+import { SERVICE_OPTIONS } from '@/data/fintegrita'
 
 export default function App() {
   const [activeClientTab, setActiveClientTab] = useState('arroudhoh-dashboard')
+  const [selectedService, setSelectedService] = useState(SERVICE_OPTIONS[0])
   const [isDark, setIsDark] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return window.localStorage.getItem('fintegrita-theme') === 'dark'
+    if (typeof document === 'undefined') return false
+    return document.documentElement.classList.contains('dark')
   })
 
   useEffect(() => {
-    const root = document.documentElement
-    if (isDark) {
-      root.classList.add('dark')
-      window.localStorage.setItem('fintegrita-theme', 'dark')
-    } else {
-      root.classList.remove('dark')
-      window.localStorage.setItem('fintegrita-theme', 'light')
-    }
+    document.documentElement.classList.toggle('dark', isDark)
   }, [isDark])
+
+  const handleToggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem('fintegrita-theme', next ? 'dark' : 'light')
+      } catch {
+        // Ignore storage errors (private mode / quota)
+      }
+      return next
+    })
+  }
 
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
@@ -45,19 +52,20 @@ export default function App() {
         <ClientDemoShowcase
           activeTab={activeClientTab}
           onTabChange={setActiveClientTab}
+          onSelectService={setSelectedService}
         />
         <SakEtapSection />
-        <FeaturesAndModules />
+        <FeaturesAndModules onSelectService={setSelectedService} />
         <AcademySpotlight />
         <TeamSection />
         <FaqSection />
-        <ContactAndBannerSection />
+        <ContactAndBannerSection
+          service={selectedService}
+          onServiceChange={setSelectedService}
+        />
       </main>
-      <Footer />
-      <FloatingDock
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-      />
+      <Footer onSelectClientTab={setActiveClientTab} />
+      <FloatingDock isDark={isDark} onToggleTheme={handleToggleTheme} />
     </div>
   )
 }

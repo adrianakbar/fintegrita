@@ -14,8 +14,13 @@ import {
   CORE_FEATURES,
   ECOSYSTEM_MODULES,
   IMPLEMENTATION_STEPS,
+  SERVICE_OPTIONS,
   type FeatureCardItem,
 } from '@/data/fintegrita'
+
+interface FeaturesAndModulesProps {
+  onSelectService: (service: string) => void
+}
 
 function FeatureIcon({
   name,
@@ -25,9 +30,9 @@ function FeatureIcon({
   accent: FeatureCardItem['accent']
 }) {
   const accentClasses: Record<FeatureCardItem['accent'], string> = {
-    magenta: 'from-[#BD1874] to-[#DF2C8B]',
-    plum: 'from-[#250543] to-[#630C66]',
-    violet: 'from-[#630C66] to-[#9333EA]',
+    magenta: 'from-fintegrita-bright to-fintegrita-light',
+    plum: 'from-fintegrita-dark to-fintegrita-mid',
+    violet: 'from-fintegrita-mid to-fintegrita-violet',
     emerald: 'from-emerald-600 to-teal-500',
     amber: 'from-amber-500 to-orange-500',
     teal: 'from-teal-600 to-cyan-500',
@@ -52,7 +57,9 @@ function FeatureIcon({
   )
 }
 
-export function FeaturesAndModules() {
+export function FeaturesAndModules({
+  onSelectService,
+}: FeaturesAndModulesProps) {
   return (
     <>
       {/* 6 Core Features */}
@@ -98,7 +105,7 @@ export function FeaturesAndModules() {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Satu arsitektur, dua puluh modul siap pakai
+              Satu arsitektur, {ECOSYSTEM_MODULES.length} modul siap pakai
             </h2>
             <p className="text-pretty mt-3 text-base text-muted-foreground sm:text-lg">
               Pilih modul sesuai kebutuhan awal lembaga, lalu kembangkan
@@ -110,9 +117,9 @@ export function FeaturesAndModules() {
             {ECOSYSTEM_MODULES.map((mod) => (
               <div
                 key={mod}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-[#BD1874]/40"
+                className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-fintegrita-bright/40"
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#BD1874]/10 text-[#BD1874] dark:bg-[#DF2C8B]/15 dark:text-[#DF2C8B]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-fintegrita-bright/10 text-fintegrita-bright dark:bg-fintegrita-light/15 dark:text-fintegrita-soft">
                   <Check className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{mod}</span>
@@ -138,7 +145,7 @@ export function FeaturesAndModules() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {IMPLEMENTATION_STEPS.map((item) => (
               <Card key={item.step} className="relative overflow-hidden p-6">
-                <span className="inline-flex items-center rounded-full bg-fintegrita-bright/10 px-2.5 py-1 font-display text-sm font-bold tracking-wider text-fintegrita-bright dark:bg-fintegrita-light/15 dark:text-fintegrita-light">
+                <span className="inline-flex items-center rounded-full bg-fintegrita-bright/10 px-2.5 py-1 font-display text-sm font-bold tracking-wider text-fintegrita-bright dark:bg-fintegrita-light/15 dark:text-fintegrita-soft">
                   Langkah {item.step}
                 </span>
                 <h3 className="text-balance mt-3 text-lg font-bold text-foreground">
@@ -167,11 +174,11 @@ export function FeaturesAndModules() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <Card className="fintegrita-shadow relative flex min-w-0 flex-col justify-between border-2 border-[#BD1874] p-6 sm:p-7">
+            <Card className="fintegrita-shadow relative flex min-w-0 flex-col justify-between border-2 border-fintegrita-bright p-6 sm:p-7">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant="default">Paling Cepat Go-Live</Badge>
-                  <span className="text-xs font-bold text-[#BD1874] dark:text-[#DF2C8B]">
+                  <span className="text-xs font-bold text-fintegrita-bright dark:text-fintegrita-soft">
                     3–7 Hari Kerja
                   </span>
                 </div>
@@ -193,7 +200,7 @@ export function FeaturesAndModules() {
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#BD1874] dark:text-[#DF2C8B]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-fintegrita-bright dark:text-fintegrita-soft"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -203,7 +210,12 @@ export function FeaturesAndModules() {
               </div>
 
               <Button asChild variant="brand" className="mt-8 w-full">
-                <a href="#kontak">Konsultasi Paket Standar</a>
+                <a
+                  href="#kontak"
+                  onClick={() => onSelectService(SERVICE_OPTIONS[3])}
+                >
+                  Konsultasi Paket Standar
+                </a>
               </Button>
             </Card>
 
@@ -233,7 +245,7 @@ export function FeaturesAndModules() {
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#630C66] dark:text-[#DF2C8B]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-fintegrita-mid dark:text-fintegrita-soft"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -243,7 +255,12 @@ export function FeaturesAndModules() {
               </div>
 
               <Button asChild variant="outline" className="mt-8 w-full">
-                <a href="#kontak">Diskusikan Kebutuhan Kustom</a>
+                <a
+                  href="#kontak"
+                  onClick={() => onSelectService(SERVICE_OPTIONS[8])}
+                >
+                  Diskusikan Kebutuhan Kustom
+                </a>
               </Button>
             </Card>
           </div>

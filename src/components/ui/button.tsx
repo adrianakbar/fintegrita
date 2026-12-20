@@ -9,11 +9,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-foreground shadow-sm hover:bg-[#9E1260]',
+          'bg-primary text-primary-foreground shadow-sm hover:bg-fintegrita-hover',
         brand:
-          'fintegrita-cta-shimmer text-white shadow-md hover:brightness-110',
+          'fintegrita-cta-shimmer text-white shadow-md hover:brightness-95',
         whatsapp:
-          'bg-[#15803D] text-white shadow-sm hover:bg-[#166534]',
+          'bg-whatsapp text-white shadow-sm hover:bg-whatsapp-hover',
         outline:
           'border border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground',
         secondary:
@@ -23,9 +23,9 @@ const buttonVariants = cva(
       },
       size: {
         default: 'min-h-11 px-5 py-2.5',
-        sm: 'min-h-9 px-4 py-1.5 text-xs',
+        sm: 'min-h-11 px-4 py-2 text-xs sm:min-h-9 sm:py-1.5',
         lg: 'min-h-12 px-6 py-3 text-sm sm:px-7 sm:text-base',
-        icon: 'h-10 w-10 shrink-0',
+        icon: 'h-11 w-11 shrink-0',
       },
     },
     defaultVariants: {

@@ -20,6 +20,7 @@ const NAV_LINKS: NavLinkItem[] = [
   { label: 'SAK ETAP', href: '#sak-etap' },
   { label: 'Fitur', href: '#fitur' },
   { label: 'Modul', href: '#modul' },
+  { label: 'Academy', href: '#academy' },
   { label: 'Lisensi', href: '#lisensi' },
   { label: 'Tim', href: '#tim' },
   { label: 'FAQ', href: '#faq' },
@@ -47,18 +48,18 @@ export function Navbar() {
             <span className="font-display text-xl font-bold tracking-wide text-fintegrita-dark dark:text-white leading-none">
               FINTEGRITA
             </span>
-            <span className="hidden text-[11px] font-medium text-muted-foreground sm:block">
+            <span className="hidden whitespace-nowrap text-[11px] font-medium text-muted-foreground sm:block">
               Financial &amp; Institutional Systems
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Navigasi utama">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-3.5"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>{link.label}</span>
             </a>
@@ -87,7 +88,7 @@ export function Navbar() {
               <Button
                 variant="outline"
                 size="icon"
-                className="lg:hidden"
+                className="xl:hidden"
                 aria-label="Buka menu navigasi"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
