@@ -363,7 +363,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: '/images/team/maulida_v4.webp',
   },
   {
-    name: 'Adrian Akbar Ramadhani',
+    name: 'Adrian Akbar Ramadhani, S.Kom.',
     role: 'Core Architect, IT & App Development',
     image: '/images/team/adrian_v4.webp',
   },
