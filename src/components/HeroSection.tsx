@@ -328,9 +328,15 @@ export function HeroSection({ onSelectClientTab }: HeroSectionProps) {
                 />
               </button>
 
-              <div
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectClientTab('berkahnet-portal')
+                  document.getElementById('demo')?.scrollIntoView({ behavior: getScrollBehavior() })
+                }}
+                aria-label="Lihat demo Berkah Net"
                 title="Berkah Net"
-                className="flex h-24 w-full items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 shadow-sm sm:px-5"
+                className="group flex h-24 w-full items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 shadow-sm transition-transform hover:-translate-y-0.5 hover:border-fintegrita-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5"
               >
                 <img
                   src="/images/clients/logo-berkah-net.webp"
@@ -340,7 +346,7 @@ export function HeroSection({ onSelectClientTab }: HeroSectionProps) {
                   loading="lazy"
                   className="max-h-14 w-auto object-contain"
                 />
-              </div>
+              </button>
 
               <div
                 title="ALÉZORA"

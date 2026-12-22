@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   ArrowRight,
+  ArrowUpRight,
   Expand,
   Monitor,
   Smartphone,
@@ -17,6 +18,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import {
+  BERKAHNET_URL,
   CLIENT_SHOWCASE_TABS,
   SERVICE_OPTIONS,
   type ClientShowcaseTab,
@@ -58,10 +60,14 @@ export function ClientDemoShowcase({
               Pilih modul dari implementasi resmi{' '}
               <strong className="font-semibold text-foreground">
                 Web Koperasi Sekolah Ar-Roudhoh
-              </strong>{' '}
-              dan{' '}
+              </strong>
+              ,{' '}
               <strong className="font-semibold text-foreground">
                 Strawberry Preschool &amp; Daycare
+              </strong>
+              , dan{' '}
+              <strong className="font-semibold text-foreground">
+                Berkah Net
               </strong>{' '}
               yang siap diakses melalui desktop, tablet, maupun ponsel.
             </p>
@@ -247,6 +253,19 @@ export function ClientDemoShowcase({
                     Audit Log Admin
                   </button>
                 </div>
+              ) : currentTab.client === 'Berkah Net' ? (
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-muted-foreground">
+                  <span>Portal web aktif dengan dukungan PWA di smartphone.</span>
+                  <a
+                    href={BERKAHNET_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-border bg-card px-3 py-1 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    moroberkahjaya.web.id
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               ) : (
                 <p className="text-xs font-medium text-muted-foreground">
                   {currentTab.id === 'strawberry-portal'
@@ -262,9 +281,11 @@ export function ClientDemoShowcase({
                     const mapped =
                       currentTab.client === 'Koperasi Ar-Roudhoh'
                         ? SERVICE_OPTIONS[0]
-                        : currentTab.id === 'strawberry-portal'
-                          ? SERVICE_OPTIONS[2]
-                          : SERVICE_OPTIONS[1]
+                        : currentTab.client === 'Berkah Net'
+                          ? SERVICE_OPTIONS[8]
+                          : currentTab.id === 'strawberry-portal'
+                            ? SERVICE_OPTIONS[2]
+                            : SERVICE_OPTIONS[1]
                     onSelectService(mapped)
                   }}
                 >

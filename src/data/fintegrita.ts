@@ -13,7 +13,7 @@ export interface HeroSlide {
 
 export interface ClientShowcaseTab {
   id: string
-  client: 'Koperasi Ar-Roudhoh' | 'Strawberry'
+  client: 'Koperasi Ar-Roudhoh' | 'Strawberry' | 'Berkah Net'
   label: string
   roleLabel: string
   title: string
@@ -24,6 +24,27 @@ export interface ClientShowcaseTab {
   mobileImage?: string
   mobileFit?: 'cover' | 'contain'
   highlights: string[]
+}
+
+export type ProjectGalleryCategory =
+  | 'Semua'
+  | 'Koperasi & Keuangan'
+  | 'Pendidikan & Portal'
+  | 'ISP & Jaringan'
+  | 'Edukasi & LMS'
+
+export interface ProjectGalleryItem {
+  id: string
+  client: string
+  category: Exclude<ProjectGalleryCategory, 'Semua'>
+  title: string
+  description: string
+  image: string
+  width: number
+  height: number
+  serviceIndex: number
+  liveUrl?: string
+  liveLabel?: string
 }
 
 export interface FeatureCardItem {
@@ -56,6 +77,7 @@ export const WHATSAPP_DISPLAY = '+62 823-7208-7771'
 export const CONTACT_EMAIL = 'fintegrita@gmail.com'
 export const ACADEMY_URL = 'https://academy.fintegrita.com'
 export const FINCODE_URL = 'https://coder.fintegrita.com'
+export const BERKAHNET_URL = 'https://moroberkahjaya.web.id/'
 
 export interface FincodeHighlightItem {
   id: string
@@ -163,6 +185,18 @@ export const HERO_SLIDES: HeroSlide[] = [
     desktopWidth: 1024,
     desktopHeight: 640,
     badge: 'Klien 02 · Web Sekolah',
+  },
+  {
+    id: 'berkahnet-portal',
+    client: 'Berkah Net',
+    title: 'Portal Pelanggan, Billing & Monitoring OLT/MikroTik',
+    subtitle: 'Satu portal web untuk pelanggan, admin, akunting, dan teknisi ISP dengan dukungan QRIS dan PWA mobile.',
+    image: '/images/clients/berkahnet-portal.webp',
+    desktopWidth: 1280,
+    desktopHeight: 800,
+    mobileImage: '/images/clients/berkahnet-mobile.webp',
+    mobileFit: 'contain',
+    badge: 'Klien 03 · Portal ISP',
   },
 ]
 
@@ -275,6 +309,25 @@ export const CLIENT_SHOWCASE_TABS: ClientShowcaseTab[] = [
       'Formulir konsultasi & school tour terhubung langsung ke WhatsApp',
     ],
   },
+  {
+    id: 'berkahnet-portal',
+    client: 'Berkah Net',
+    label: 'Berkah Net · Portal ISP',
+    roleLabel: 'Pelanggan, Admin, Akunting & Teknisi',
+    title: 'Portal Billing Internet, QRIS & Monitoring OLT/PPPoE',
+    description:
+      'Portal web terpadu untuk operasional ISP Berkah Net: cek tagihan pelanggan, konfirmasi pembayaran QRIS statis/transfer/tunai, hingga pemantauan OLT dan MikroTik PPPoE.',
+    desktopImage: '/images/clients/berkahnet-portal.webp',
+    desktopWidth: 1280,
+    desktopHeight: 800,
+    mobileImage: '/images/clients/berkahnet-mobile.webp',
+    mobileFit: 'contain',
+    highlights: [
+      'Akses multi-peran: pelanggan, admin, akunting, dan teknisi lapangan',
+      'Konfirmasi pembayaran QRIS statis, transfer bank, dan pembayaran tunai',
+      'Dukungan instalasi PWA langsung dari browser smartphone',
+    ],
+  },
 ]
 
 export const CORE_FEATURES: FeatureCardItem[] = [
@@ -345,30 +398,152 @@ export const ECOSYSTEM_MODULES: string[] = [
   'Backup Database Mandiri',
 ]
 
-export const IMPLEMENTATION_STEPS = [
+export const PROJECT_GALLERY_CATEGORIES: ProjectGalleryCategory[] = [
+  'Semua',
+  'Koperasi & Keuangan',
+  'Pendidikan & Portal',
+  'ISP & Jaringan',
+  'Edukasi & LMS',
+]
+
+export const PROJECT_GALLERY_ITEMS: ProjectGalleryItem[] = [
   {
-    step: '01',
-    title: 'Konsultasi & Pemetaan SOP',
+    id: 'proj-berkahnet-portal',
+    client: 'Berkah Net',
+    category: 'ISP & Jaringan',
+    title: 'Portal Pelanggan, Billing & Monitoring OLT/PPPoE',
     description:
-      'Tim kami memetakan kebutuhan pembukuan, AD/ART koperasi, alur SPP sekolah, atau struktur website lembaga Anda.',
+      'Satu portal web PWA untuk pelanggan, admin, akunting, dan teknisi lengkap dengan pembayaran QRIS statis dan pemantauan jaringan MikroTik.',
+    image: '/images/clients/berkahnet-portal.webp',
+    width: 1280,
+    height: 800,
+    serviceIndex: 8,
+    liveUrl: BERKAHNET_URL,
+    liveLabel: 'moroberkahjaya.web.id',
   },
   {
-    step: '02',
-    title: 'Setup Sistem & Domain Lembaga',
+    id: 'proj-arroudhoh-dashboard',
+    client: 'Koperasi Sekolah Ar-Roudhoh',
+    category: 'Koperasi & Keuangan',
+    title: 'Dashboard Grafik Simpanan, Pinjaman & Penjualan',
     description:
-      'Konfigurasi sistem, database terisolasi, hak akses peran pengguna, domain resmi, serta sertifikat SSL aktif.',
+      'Ringkasan eksekutif pengurus dengan tren grafik 6 bulan terakhir untuk simpanan, status pinjaman, penjualan toko, dan aktivitas real-time.',
+    image: '/images/clients/arroudhoh-dashboard.webp',
+    width: 1024,
+    height: 640,
+    serviceIndex: 0,
   },
   {
-    step: '03',
-    title: 'Migrasi Data & Kustomisasi',
+    id: 'proj-strawberry-web',
+    client: 'Strawberry Preschool & Daycare',
+    category: 'Pendidikan & Portal',
+    title: 'Website Profil Resmi & Booking School Tour',
     description:
-      'Validasi dan impor data anggota, saldo simpanan, pinjaman berjalan, atau data siswa dari file Excel lama Anda.',
+      'Profil sekolah usia dini dwibahasa yang menampilkan program kelas, fasilitas, profil pengajar, dan formulir school tour ke WhatsApp.',
+    image: '/images/clients/strawberry-preschool.webp',
+    width: 1024,
+    height: 640,
+    serviceIndex: 1,
   },
   {
-    step: '04',
-    title: 'Bimtek Staf & Go-Live',
+    id: 'proj-arroudhoh-katalog',
+    client: 'Koperasi Sekolah Ar-Roudhoh',
+    category: 'Koperasi & Keuangan',
+    title: 'E-Katalog Belanja & Keranjang Anggota',
     description:
-      'Onboarding pengurus, bendahara, guru, dan kasir lengkap dengan panduan operasional hingga sistem siap dipakai harian.',
+      'Katalog produk sembako dan kebutuhan anggota dengan pencarian cepat, informasi stok tersedia, dan keranjang pemesanan mandiri.',
+    image: '/images/clients/arroudhoh-anggota-katalog.webp',
+    width: 1280,
+    height: 900,
+    serviceIndex: 0,
+  },
+  {
+    id: 'proj-strawberry-portal',
+    client: 'Strawberry Preschool & Daycare',
+    category: 'Pendidikan & Portal',
+    title: 'Portal Wali Murid, Laporan Harian & SPP',
+    description:
+      'Monitoring harian aktivitas anak, catatan guru, status tagihan SPP bulanan, dan unggah bukti transfer langsung dari browser HP.',
+    image: '/images/clients/strawberry-parent-portal.webp',
+    width: 1024,
+    height: 640,
+    serviceIndex: 2,
+  },
+  {
+    id: 'proj-arroudhoh-audit-log',
+    client: 'Koperasi Sekolah Ar-Roudhoh',
+    category: 'Koperasi & Keuangan',
+    title: 'Log Aktivitas & Audit Trail Pengurus',
+    description:
+      'Rekam jejak login dan aktivitas pengguna secara terstruktur untuk menjaga transparansi serta memudahkan pemeriksaan pengawas.',
+    image: '/images/clients/arroudhoh-admin-log.webp',
+    width: 1280,
+    height: 1188,
+    serviceIndex: 0,
+  },
+  {
+    id: 'proj-arroudhoh-orders',
+    client: 'Koperasi Sekolah Ar-Roudhoh',
+    category: 'Koperasi & Keuangan',
+    title: 'Manajemen Pesanan & Transaksi Unit Usaha',
+    description:
+      'Panel pengurus untuk memantau pesanan anggota, memverifikasi pembayaran, serta mengelola simpanan dan pengeluaran unit koperasi.',
+    image: '/images/clients/arroudhoh-admin-orders.webp',
+    width: 1280,
+    height: 900,
+    serviceIndex: 0,
+  },
+  {
+    id: 'proj-arroudhoh-products',
+    client: 'Koperasi Sekolah Ar-Roudhoh',
+    category: 'Koperasi & Keuangan',
+    title: 'Inventaris Produk, Stok & Arus Kas',
+    description:
+      'Pengelolaan harga beli, harga jual, stok produk toko, serta pelaporan arus kas dan simpan pinjam langsung dari data transaksi.',
+    image: '/images/clients/arroudhoh-admin-products.webp',
+    width: 1280,
+    height: 900,
+    serviceIndex: 0,
+  },
+  {
+    id: 'proj-arroudhoh-simpanan',
+    client: 'Koperasi Sekolah Ar-Roudhoh',
+    category: 'Koperasi & Keuangan',
+    title: 'Portal Anggota Simpanan & Pinjaman',
+    description:
+      'Akses mandiri anggota untuk melihat mutasi simpanan pokok, wajib, sukarela, dan memantau status pengajuan pinjaman.',
+    image: '/images/clients/arroudhoh-anggota-simpanan.webp',
+    width: 1280,
+    height: 964,
+    serviceIndex: 0,
+  },
+  {
+    id: 'proj-fincode-3d',
+    client: 'Fintegrita Academy',
+    category: 'Edukasi & LMS',
+    title: 'FINCODE LMS: Petualangan Coding 3D',
+    description:
+      'Platform belajar logika pemrograman interaktif untuk anak dengan karakter 3D, instruksi visual, dan tantangan bertahap.',
+    image: '/images/fincode/fincode-kid-3d.webp',
+    width: 1024,
+    height: 640,
+    serviceIndex: 7,
+    liveUrl: ACADEMY_URL,
+    liveLabel: 'academy.fintegrita.com',
+  },
+  {
+    id: 'proj-fincode-login',
+    client: 'Fintegrita Academy',
+    category: 'Edukasi & LMS',
+    title: 'Portal Masuk & Rapor Belajar 3 Peran',
+    description:
+      'Gerbang akses khusus Anak, Orang Tua, dan Guru untuk memantau progres kelas koding dan rapor belajar secara real-time.',
+    image: '/images/fincode/fincode-login.webp',
+    width: 1024,
+    height: 640,
+    serviceIndex: 7,
+    liveUrl: ACADEMY_URL,
+    liveLabel: 'academy.fintegrita.com',
   },
 ]
 

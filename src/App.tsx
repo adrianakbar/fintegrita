@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/HeroSection'
 import { ClientDemoShowcase } from '@/components/ClientDemoShowcase'
 import { SakEtapSection } from '@/components/SakEtapSection'
 import { FeaturesAndModules } from '@/components/FeaturesAndModules'
+import { ProjectGallerySection } from '@/components/ProjectGallerySection'
 import { AcademySpotlight } from '@/components/AcademySpotlight'
 import {
   ContactAndBannerSection,
@@ -55,7 +56,8 @@ export default function App() {
           onSelectService={setSelectedService}
         />
         <SakEtapSection />
-        <FeaturesAndModules onSelectService={setSelectedService} />
+        <FeaturesAndModules />
+        <ProjectGallerySection onSelectService={setSelectedService} />
         <AcademySpotlight />
         <TeamSection />
         <FaqSection />

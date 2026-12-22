@@ -16,14 +16,11 @@ interface NavLinkItem {
 }
 
 const NAV_LINKS: NavLinkItem[] = [
-  { label: 'Klien & Demo', href: '#demo' },
-  { label: 'SAK ETAP', href: '#sak-etap' },
+  { label: 'Demo', href: '#demo' },
+  { label: 'Produk & Project', href: '#proyek' },
   { label: 'Fitur', href: '#fitur' },
-  { label: 'Modul', href: '#modul' },
   { label: 'Academy', href: '#academy' },
-  { label: 'Lisensi', href: '#lisensi' },
   { label: 'Tim', href: '#tim' },
-  { label: 'FAQ', href: '#faq' },
 ]
 
 export function Navbar() {
@@ -54,7 +51,7 @@ export function Navbar() {
           </div>
         </a>
 
-        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -67,16 +64,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="hidden sm:inline-flex"
-          >
-            <a href="#klien">Lihat Klien</a>
-          </Button>
-
-          <Button asChild variant="brand" size="sm" className="hidden md:inline-flex">
+          <Button asChild variant="brand" size="sm" className="hidden sm:inline-flex">
             <a href="#kontak">
               Jadwalkan Demo
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -88,7 +76,7 @@ export function Navbar() {
               <Button
                 variant="outline"
                 size="icon"
-                className="xl:hidden"
+                className="lg:hidden"
                 aria-label="Buka menu navigasi"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />

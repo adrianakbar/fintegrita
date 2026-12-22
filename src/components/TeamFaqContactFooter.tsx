@@ -537,8 +537,8 @@ export function Footer({
                 </a>
               </li>
               <li>
-                <a href="#lisensi" className="transition-colors hover:text-fintegrita-soft">
-                  Model Lisensi
+                <a href="#proyek" className="transition-colors hover:text-fintegrita-soft">
+                  Produk &amp; Project
                 </a>
               </li>
               <li>
@@ -580,7 +580,11 @@ export function Footer({
                 </a>
               </li>
               <li>
-                <a href="#klien" className="transition-colors hover:text-fintegrita-soft">
+                <a
+                  href="#demo"
+                  onClick={() => onSelectClientTab('berkahnet-portal')}
+                  className="transition-colors hover:text-fintegrita-soft"
+                >
                   Berkah Net
                 </a>
               </li>
