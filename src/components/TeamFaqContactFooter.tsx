@@ -582,7 +582,7 @@ export function Footer({
               <li>
                 <a
                   href="#demo"
-                  onClick={() => onSelectClientTab('berkahnet-portal')}
+                  onClick={() => onSelectClientTab('berkahnet-olt')}
                   className="transition-colors hover:text-fintegrita-soft"
                 >
                   Berkah Net

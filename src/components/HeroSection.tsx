@@ -331,7 +331,7 @@ export function HeroSection({ onSelectClientTab }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={() => {
-                  onSelectClientTab('berkahnet-portal')
+                  onSelectClientTab('berkahnet-olt')
                   document.getElementById('demo')?.scrollIntoView({ behavior: getScrollBehavior() })
                 }}
                 aria-label="Lihat demo Berkah Net"

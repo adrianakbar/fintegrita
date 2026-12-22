@@ -105,7 +105,7 @@ export function ProjectGallerySection({
         {/* Visual Project Grid */}
         <div
           className={`mt-8 grid gap-6 ${
-            filteredItems.length === 2
+            filteredItems.length === 2 || filteredItems.length === 4
               ? 'sm:grid-cols-2'
               : filteredItems.length === 1
                 ? 'grid-cols-1'
