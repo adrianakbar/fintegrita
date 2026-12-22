@@ -48,7 +48,7 @@ export function ClientDemoShowcase({
   return (
     <section
       id="demo"
-      className="border-b border-border/60 bg-card py-16 sm:py-24"
+      className="fintegrita-stage-surface border-b border-border/60 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">

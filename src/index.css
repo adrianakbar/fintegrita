@@ -43,9 +43,16 @@
     --brand-violet: 147 51 234;    /* #9333EA */
     --whatsapp: 21 128 61;         /* #15803D */
     --whatsapp-hover: 22 101 52;   /* #166534 */
-    --section-tint-from: #FBF5FE;
-    --section-tint-via: #FDFBFE;
-    --section-tint-to: #FCEAF4;
+    --section-tint-from: #F5E8FB;
+    --section-tint-via: #FBF4FD;
+    --section-tint-to: #FAE0EE;
+    --band-plum-from: #F2E9F8;
+    --band-plum-to: #F8F0FB;
+    --band-rose-from: #F9EDF5;
+    --band-rose-to: #F1E8F7;
+    --pattern-dot: rgba(99, 12, 102, 0.12);
+    --pattern-grid: rgba(99, 12, 102, 0.055);
+    --pattern-ledger: rgba(189, 24, 116, 0.04);
     --avatar-from: #F5ECF9;
     --avatar-to: #EADAF2;
   }
@@ -72,7 +79,14 @@
     --ring: 328 73% 52%;
     --section-tint-from: #1D0930;
     --section-tint-via: #170726;
-    --section-tint-to: #290B31;
+    --section-tint-to: #2F0B39;
+    --band-plum-from: #120521;
+    --band-plum-to: #19072C;
+    --band-rose-from: #1D072B;
+    --band-rose-to: #11041E;
+    --pattern-dot: rgba(244, 139, 193, 0.13);
+    --pattern-grid: rgba(244, 139, 193, 0.055);
+    --pattern-ledger: rgba(223, 44, 139, 0.055);
     --avatar-from: #250543;
     --avatar-to: #18052A;
   }
@@ -89,24 +103,163 @@
 }
 
 .fintegrita-hero-mesh {
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--band-plum-from);
   background-image:
-    radial-gradient(60% 70% at 8% 10%, rgba(189, 24, 116, 0.09) 0%, transparent 70%),
-    radial-gradient(50% 60% at 92% 15%, rgba(99, 12, 102, 0.1) 0%, transparent 70%);
+    radial-gradient(58% 68% at 6% 8%, rgba(223, 44, 139, 0.18) 0%, transparent 66%),
+    radial-gradient(52% 62% at 94% 12%, rgba(99, 12, 102, 0.18) 0%, transparent 68%),
+    radial-gradient(45% 50% at 52% 96%, rgba(147, 51, 234, 0.12) 0%, transparent 72%),
+    radial-gradient(circle, var(--pattern-dot) 1.2px, transparent 1.2px),
+    linear-gradient(180deg, #FBF5FE 0%, #F3E8F9 100%);
+  background-size: auto, auto, auto, 24px 24px, auto;
 }
 
 .dark .fintegrita-hero-mesh {
+  background-color: var(--band-plum-from);
   background-image:
-    radial-gradient(60% 70% at 8% 10%, rgba(223, 44, 139, 0.16) 0%, transparent 70%),
-    radial-gradient(50% 60% at 92% 15%, rgba(99, 12, 102, 0.28) 0%, transparent 70%);
+    radial-gradient(58% 68% at 6% 8%, rgba(223, 44, 139, 0.28) 0%, transparent 66%),
+    radial-gradient(52% 62% at 94% 12%, rgba(147, 51, 234, 0.28) 0%, transparent 68%),
+    radial-gradient(45% 50% at 52% 96%, rgba(99, 12, 102, 0.34) 0%, transparent 72%),
+    radial-gradient(circle, var(--pattern-dot) 1.2px, transparent 1.2px),
+    linear-gradient(180deg, #17062A 0%, #110420 100%);
+  background-size: auto, auto, auto, 24px 24px, auto;
+}
+
+.fintegrita-stage-surface {
+  background-color: var(--band-plum-to);
+  background-image:
+    radial-gradient(48% 58% at 92% 18%, rgba(189, 24, 116, 0.1) 0%, transparent 70%),
+    radial-gradient(42% 50% at 6% 88%, rgba(147, 51, 234, 0.09) 0%, transparent 70%),
+    linear-gradient(to right, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--band-plum-to) 0%, #FFFFFF 100%);
+  background-size: auto, auto, 44px 44px, 44px 44px, auto;
+}
+
+.dark .fintegrita-stage-surface {
+  background-image:
+    radial-gradient(48% 58% at 92% 18%, rgba(223, 44, 139, 0.16) 0%, transparent 70%),
+    radial-gradient(42% 50% at 6% 88%, rgba(147, 51, 234, 0.15) 0%, transparent 70%),
+    linear-gradient(to right, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--band-plum-to) 0%, #120422 100%);
+  background-size: auto, auto, 44px 44px, 44px 44px, auto;
 }
 
 .fintegrita-section-tint {
-  background-image: linear-gradient(
-    135deg,
-    var(--section-tint-from) 0%,
-    var(--section-tint-via) 52%,
-    var(--section-tint-to) 100%
-  );
+  background-image:
+    radial-gradient(46% 62% at 86% 24%, rgba(189, 24, 116, 0.14) 0%, transparent 68%),
+    radial-gradient(40% 54% at 10% 82%, rgba(99, 12, 102, 0.11) 0%, transparent 70%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      var(--pattern-ledger) 18px,
+      var(--pattern-ledger) 19px
+    ),
+    linear-gradient(
+      135deg,
+      var(--section-tint-from) 0%,
+      var(--section-tint-via) 50%,
+      var(--section-tint-to) 100%
+    );
+}
+
+.fintegrita-features-surface {
+  background-color: hsl(var(--card));
+  background-image:
+    radial-gradient(44% 48% at 4% 12%, rgba(147, 51, 234, 0.07) 0%, transparent 72%),
+    radial-gradient(42% 48% at 96% 88%, rgba(223, 44, 139, 0.08) 0%, transparent 72%);
+}
+
+.dark .fintegrita-features-surface {
+  background-image:
+    radial-gradient(44% 48% at 4% 12%, rgba(147, 51, 234, 0.16) 0%, transparent 72%),
+    radial-gradient(42% 48% at 96% 88%, rgba(223, 44, 139, 0.15) 0%, transparent 72%);
+}
+
+.fintegrita-modules-surface {
+  background-color: var(--band-plum-from);
+  background-image:
+    radial-gradient(50% 60% at 12% 18%, rgba(189, 24, 116, 0.1) 0%, transparent 70%),
+    radial-gradient(48% 58% at 88% 82%, rgba(99, 12, 102, 0.11) 0%, transparent 70%),
+    radial-gradient(circle, var(--pattern-dot) 1px, transparent 1px),
+    linear-gradient(180deg, var(--band-plum-from) 0%, var(--band-rose-from) 100%);
+  background-size: auto, auto, 22px 22px, auto;
+}
+
+.fintegrita-gallery-surface {
+  background-color: var(--band-rose-from);
+  background-image:
+    radial-gradient(55% 45% at 10% 8%, rgba(223, 44, 139, 0.13) 0%, transparent 65%),
+    radial-gradient(52% 45% at 92% 40%, rgba(147, 51, 234, 0.12) 0%, transparent 66%),
+    radial-gradient(48% 42% at 24% 92%, rgba(99, 12, 102, 0.1) 0%, transparent 68%),
+    linear-gradient(to right, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(180deg, #F6EDF9 0%, #FBF3F8 52%, #F1E6F7 100%);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px, auto;
+}
+
+.dark .fintegrita-gallery-surface {
+  background-image:
+    radial-gradient(55% 45% at 10% 8%, rgba(223, 44, 139, 0.2) 0%, transparent 65%),
+    radial-gradient(52% 45% at 92% 40%, rgba(147, 51, 234, 0.2) 0%, transparent 66%),
+    radial-gradient(48% 42% at 24% 92%, rgba(99, 12, 102, 0.24) 0%, transparent 68%),
+    linear-gradient(to right, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-grid) 1px, transparent 1px),
+    linear-gradient(180deg, #160628 0%, #1C0730 52%, #120420 100%);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px, auto;
+}
+
+.fintegrita-ambient-soft {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(46% 58% at 50% 50%, rgba(189, 24, 116, 0.09) 0%, transparent 72%),
+    radial-gradient(circle, var(--pattern-dot) 1px, transparent 1px);
+  background-size: auto, 26px 26px;
+}
+
+.fintegrita-team-surface {
+  background-color: var(--band-plum-to);
+  background-image:
+    radial-gradient(45% 50% at 88% 12%, rgba(223, 44, 139, 0.1) 0%, transparent 68%),
+    radial-gradient(42% 52% at 8% 85%, rgba(99, 12, 102, 0.1) 0%, transparent 70%),
+    linear-gradient(180deg, #FBF6FD 0%, #F2E8F8 100%);
+}
+
+.dark .fintegrita-team-surface {
+  background-image:
+    radial-gradient(45% 50% at 88% 12%, rgba(223, 44, 139, 0.16) 0%, transparent 68%),
+    radial-gradient(42% 52% at 8% 85%, rgba(147, 51, 234, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, #17062A 0%, #120421 100%);
+}
+
+.fintegrita-faq-surface {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(44% 58% at 6% 45%, rgba(147, 51, 234, 0.08) 0%, transparent 70%),
+    radial-gradient(44% 58% at 94% 55%, rgba(223, 44, 139, 0.08) 0%, transparent 70%);
+}
+
+.fintegrita-contact-surface {
+  background-color: var(--band-rose-from);
+  background-image:
+    radial-gradient(50% 62% at 14% 20%, rgba(189, 24, 116, 0.14) 0%, transparent 68%),
+    radial-gradient(48% 58% at 90% 80%, rgba(99, 12, 102, 0.14) 0%, transparent 68%),
+    radial-gradient(circle, var(--pattern-dot) 1.1px, transparent 1.1px),
+    linear-gradient(135deg, var(--band-plum-from) 0%, var(--section-tint-via) 50%, var(--band-rose-from) 100%);
+  background-size: auto, auto, 24px 24px, auto;
+}
+
+.fintegrita-cta-banner {
+  background-color: rgb(var(--brand-dark));
+  background-image:
+    radial-gradient(46% 80% at 12% 20%, rgba(223, 44, 139, 0.32) 0%, transparent 68%),
+    radial-gradient(44% 75% at 88% 85%, rgba(147, 51, 234, 0.34) 0%, transparent 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(135deg, #250543 0%, #630C66 52%, #BD1874 100%);
+  background-size: auto, auto, 24px 24px, auto;
 }
 
 .fintegrita-avatar-bg {

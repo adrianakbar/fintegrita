@@ -45,7 +45,7 @@ export function TeamSection() {
   return (
     <section
       id="tim"
-      className="border-t border-border/60 bg-card py-16 sm:py-24"
+      className="fintegrita-team-surface border-t border-border/60 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="max-w-2xl">
@@ -92,7 +92,7 @@ export function TeamSection() {
 
 export function FaqSection() {
   return (
-    <section id="faq" className="py-16 sm:py-24">
+    <section id="faq" className="fintegrita-faq-surface border-t border-border/60 py-16 sm:py-24">
       <div className="mx-auto max-w-[860px] px-4 sm:px-6">
         <div className="text-center">
           <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -195,7 +195,7 @@ export function ContactAndBannerSection({
       {/* Contact & Demo Booking Form */}
       <section
         id="kontak"
-        className="border-t border-border/60 bg-card py-16 sm:py-24"
+        className="fintegrita-contact-surface border-t border-border/60 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -446,7 +446,7 @@ export function ContactAndBannerSection({
       </section>
 
       {/* Bottom Gradient CTA Banner */}
-      <section className="bg-gradient-to-br from-fintegrita-dark via-fintegrita-mid to-fintegrita-bright py-16 text-white">
+      <section className="fintegrita-cta-banner py-16 text-white">
         <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6">
           <h2 className="text-balance mx-auto max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
             Siap merapikan pembukuan dan portal digital lembaga Anda?

@@ -49,7 +49,7 @@ export function AcademySpotlight() {
   return (
     <section
       id="academy"
-      className="border-t border-border/60 bg-background py-16 sm:py-24"
+      className="fintegrita-ambient-soft border-t border-border/60 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-fintegrita-dark via-fintegrita-deep to-fintegrita-bright p-7 text-white shadow-2xl sm:p-10 lg:p-12">

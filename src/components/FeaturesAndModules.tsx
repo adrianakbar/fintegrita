@@ -53,7 +53,7 @@ export function FeaturesAndModules() {
   return (
     <>
       {/* 6 Core Features */}
-      <section id="fitur" className="border-t border-border/60 bg-card py-16 sm:py-24">
+      <section id="fitur" className="fintegrita-features-surface border-t border-border/60 py-16 sm:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -91,7 +91,7 @@ export function FeaturesAndModules() {
       </section>
 
       {/* Modules Directory */}
-      <section id="modul" className="py-16 sm:py-24">
+      <section id="modul" className="fintegrita-modules-surface border-t border-border/60 py-16 sm:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">

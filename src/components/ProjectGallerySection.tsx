@@ -37,7 +37,7 @@ export function ProjectGallerySection({
   return (
     <section
       id="proyek"
-      className="border-y border-border/60 bg-card py-16 sm:py-24"
+      className="fintegrita-gallery-surface border-y border-border/60 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
